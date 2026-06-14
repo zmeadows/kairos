@@ -1,13 +1,12 @@
+#include "bitboard.h"
 #include "prelude.h"
+#include "rays.h"
 
 #include <iostream>
 
 int main()
 {
-    std::cout << kairos::engine::engine_name()
-              << ' '
-              << kairos::engine::version_string()
-              << '\n';
+  std::cout << kairos::engine::engine_name() << ' ' << kairos::engine::version_string() << '\n';
 
-    return 0;
+  return 0;
 }

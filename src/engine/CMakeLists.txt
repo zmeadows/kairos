@@ -1,7 +1,12 @@
 add_library(kairos_engine STATIC
+    bitboard.h
+    board.cpp
+    board.h
+    compiler.h
+    maybe.h
     prelude.cpp
     prelude.h
-    compiler.h
+    rays.h
 )
 
 add_library(kairos::engine ALIAS kairos_engine)

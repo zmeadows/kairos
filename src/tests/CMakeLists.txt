@@ -14,8 +14,10 @@ FetchContent_MakeAvailable(doctest)
 add_executable(kairos_tests
     main.cpp
     prelude.tests.cpp
+    bitboard.tests.cpp
+    board.tests.cpp
+    rays.tests.cpp
 )
-
 
 target_compile_definitions(kairos_tests
     PRIVATE
