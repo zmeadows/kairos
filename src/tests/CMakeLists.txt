@@ -17,6 +17,7 @@ add_executable(kairos_tests
     bitboard.tests.cpp
     board.tests.cpp
     rays.tests.cpp
+    attacks_base.tests.cpp
 )
 
 target_compile_definitions(kairos_tests

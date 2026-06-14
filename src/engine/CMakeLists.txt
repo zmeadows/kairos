@@ -1,4 +1,5 @@
 add_library(kairos_engine STATIC
+    attacks_base.h
     bitboard.h
     board.cpp
     board.h
@@ -7,6 +8,8 @@ add_library(kairos_engine STATIC
     prelude.cpp
     prelude.h
     rays.h
+    sliders_classic.h
+    sliders_pext.h
 )
 
 add_library(kairos::engine ALIAS kairos_engine)
