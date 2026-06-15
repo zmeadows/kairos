@@ -60,6 +60,18 @@ using MaybeSquare = Maybe<Square, -1>;
   return sq >= 0 && sq < 64;
 }
 
+[[nodiscard]] constexpr KAIROS_FORCE_INLINE I32 rank_of(Square sq) noexcept
+{
+  assert(is_valid_square(sq));
+  return 1 + (sq >> 3);
+}
+
+[[nodiscard]] constexpr KAIROS_FORCE_INLINE I32 file_of(Square sq) noexcept
+{
+  assert(is_valid_square(sq));
+  return 8 - (sq & 7);
+}
+
 inline constexpr CastlingRights CASTLE_RIGHTS_WHITE_KINGSIDE  = 0b0001;
 inline constexpr CastlingRights CASTLE_RIGHTS_WHITE_QUEENSIDE = 0b0010;
 inline constexpr CastlingRights CASTLE_RIGHTS_WHITE_BOTH      = 0b0011;

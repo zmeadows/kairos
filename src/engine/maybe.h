@@ -3,6 +3,7 @@
 #include <cassert>
 #include <concepts>
 #include <type_traits>
+#include <utility>
 
 namespace kairos {
 
@@ -24,6 +25,13 @@ public:
 
   constexpr Maybe& operator=(const Maybe&) noexcept = default;
   constexpr Maybe& operator=(Maybe&&) noexcept      = default;
+
+  constexpr Maybe& operator=(const T& val) noexcept
+  {
+    assert(val != SENTINEL);
+    m_data = val;
+    return *this;
+  }
 
   [[nodiscard]] constexpr bool has_value() const noexcept { return m_data != SENTINEL; }
 

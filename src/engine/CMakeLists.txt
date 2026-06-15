@@ -1,15 +1,22 @@
 add_library(kairos_engine STATIC
     attacks_base.h
+    attacks_sliders.h
     bitboard.h
     board.cpp
     board.h
     compiler.h
+    game.h
     maybe.h
+    move.h
+    notation.h
+    pins.cpp
+    pins.h
     prelude.cpp
     prelude.h
     rays.h
     sliders_classic.h
     sliders_pext.h
+    zobrist.h
 )
 
 add_library(kairos::engine ALIAS kairos_engine)

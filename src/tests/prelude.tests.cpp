@@ -33,6 +33,18 @@ static_assert(is_valid_square(63));
 static_assert(!is_valid_square(-1));
 static_assert(!is_valid_square(64));
 
+static_assert(rank_of(H1) == 1);
+static_assert(rank_of(A1) == 1);
+static_assert(rank_of(E4) == 4);
+static_assert(rank_of(H8) == 8);
+static_assert(rank_of(A8) == 8);
+
+static_assert(file_of(A1) == 1);
+static_assert(file_of(E4) == 5);
+static_assert(file_of(H1) == 8);
+static_assert(file_of(A8) == 1);
+static_assert(file_of(H8) == 8);
+
 static_assert(static_cast<U8>(Color::White) == 0);
 static_assert(static_cast<U8>(Color::Black) == 1);
 
@@ -73,6 +85,37 @@ DOCTEST_TEST_CASE("square validity covers only 0 through 63")
 
   DOCTEST_CHECK_FALSE(is_valid_square(64));
   DOCTEST_CHECK_FALSE(is_valid_square(65));
+}
+
+DOCTEST_TEST_CASE("rank_of returns one-based rank")
+{
+  DOCTEST_CHECK(rank_of(H1) == 1);
+  DOCTEST_CHECK(rank_of(A1) == 1);
+
+  DOCTEST_CHECK(rank_of(H2) == 2);
+  DOCTEST_CHECK(rank_of(A2) == 2);
+
+  DOCTEST_CHECK(rank_of(E4) == 4);
+  DOCTEST_CHECK(rank_of(D5) == 5);
+
+  DOCTEST_CHECK(rank_of(H8) == 8);
+  DOCTEST_CHECK(rank_of(A8) == 8);
+}
+
+DOCTEST_TEST_CASE("file_of returns one-based file where a is 1 and h is 8")
+{
+  DOCTEST_CHECK(file_of(A1) == 1);
+  DOCTEST_CHECK(file_of(B1) == 2);
+  DOCTEST_CHECK(file_of(C1) == 3);
+  DOCTEST_CHECK(file_of(D1) == 4);
+  DOCTEST_CHECK(file_of(E1) == 5);
+  DOCTEST_CHECK(file_of(F1) == 6);
+  DOCTEST_CHECK(file_of(G1) == 7);
+  DOCTEST_CHECK(file_of(H1) == 8);
+
+  DOCTEST_CHECK(file_of(A8) == 1);
+  DOCTEST_CHECK(file_of(E4) == 5);
+  DOCTEST_CHECK(file_of(H8) == 8);
 }
 
 DOCTEST_TEST_CASE("square constants use H-file to A-file indexing")
