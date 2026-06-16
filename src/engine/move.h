@@ -123,7 +123,7 @@ inline constexpr Move NULL_MOVE = 0;
 // =============================================================================
 
 [[nodiscard]] constexpr KAIROS_FORCE_INLINE Move create_move(
-  Square from, Square to, U32 flag, PieceType moved_piece_type) noexcept // NOLINT
+  Square from, Square to, U32 flag, PieceType moved_piece_type) noexcept
 {
   assert(is_valid_square(from));
   assert(is_valid_square(to));
@@ -140,7 +140,7 @@ inline constexpr Move NULL_MOVE = 0;
 }
 
 [[nodiscard]] constexpr KAIROS_FORCE_INLINE Move create_capture_move(Square from,
-  Square                                                                    to, // NOLINT
+  Square                                                                    to,
   U32                                                                       flag,
   PieceType                                                                 moved_piece_type,
   PieceType captured_piece_type) noexcept
