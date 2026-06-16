@@ -168,6 +168,15 @@ template <std::integral T>
   return c;
 }
 
+[[nodiscard]] constexpr char ascii_toupper(char c) noexcept
+{
+  if (c >= 'a' && c <= 'z') {
+    return static_cast<char>(c - ('a' - 'A'));
+  }
+
+  return c;
+}
+
 [[nodiscard]] constexpr std::optional<Game> game_from_fen(std::string_view fen) noexcept
 {
   if (fen.length() == 0) [[unlikely]] {
@@ -354,6 +363,116 @@ template <std::integral T>
   game.hash = create_game_hash(game);
 
   return game;
+}
+
+[[nodiscard]] std::string game_to_fen(const Game& game) noexcept
+{
+  std::string fen;
+  fen.reserve(92);
+
+  int empty_tally = 0;
+
+  for (Square sq = 63; sq >= 0; sq--) {
+    const bool wrapped_across_row = sq % 8 == 7;
+
+    const std::optional<Piece> maybe_piece = get_piece_at(game.board, sq);
+
+    if ((maybe_piece.has_value() || wrapped_across_row) && empty_tally > 0) {
+      assert(empty_tally >= 1 && empty_tally <= 8);
+      fen.push_back(static_cast<char>('0' + empty_tally));
+      empty_tally = 0;
+    }
+
+    if (wrapped_across_row && sq < 63) {
+      fen.push_back('/');
+    }
+
+    if (maybe_piece.has_value()) {
+      const Piece& piece = *maybe_piece;
+
+      char letter;
+      switch (piece.type) {
+        case PieceType::Pawn: {
+          letter = 'p';
+          break;
+        }
+        case PieceType::Knight: {
+          letter = 'n';
+          break;
+        }
+        case PieceType::Bishop: {
+          letter = 'b';
+          break;
+        }
+        case PieceType::Rook: {
+          letter = 'r';
+          break;
+        }
+        case PieceType::Queen: {
+          letter = 'q';
+          break;
+        }
+        case PieceType::King: {
+          letter = 'k';
+          break;
+        }
+      }
+
+      if (piece.color == Color::White) {
+        letter = ascii_toupper(letter);
+      }
+
+      fen.push_back(letter);
+    }
+    else {
+      empty_tally++;
+    }
+  }
+
+  if (empty_tally > 0) {
+    assert(empty_tally >= 1 && empty_tally <= 8);
+    fen.push_back(static_cast<char>('0' + empty_tally));
+  }
+
+  if (game.to_move == Color::White) {
+    fen += " w ";
+  }
+  else {
+    fen += " b ";
+  }
+
+  if (game.castling_rights == 0) {
+    fen += "- ";
+  }
+  else {
+    if ((game.castling_rights & CASTLE_RIGHTS_WHITE_KINGSIDE) != 0) {
+      fen.push_back('K');
+    }
+    if ((game.castling_rights & CASTLE_RIGHTS_WHITE_QUEENSIDE) != 0) {
+      fen.push_back('Q');
+    }
+    if ((game.castling_rights & CASTLE_RIGHTS_BLACK_KINGSIDE) != 0) {
+      fen.push_back('k');
+    }
+    if ((game.castling_rights & CASTLE_RIGHTS_BLACK_QUEENSIDE) != 0) {
+      fen.push_back('q');
+    }
+    fen.push_back(' ');
+  }
+
+  if (game.ep_square.has_value()) {
+    fen += square_to_algebraic(*(game.ep_square));
+  }
+  else {
+    fen.push_back('-');
+  }
+
+  fen.push_back(' ');
+  fen += std::to_string(game.halfmove_clock);
+  fen.push_back(' ');
+  fen += std::to_string(game.fullmoves);
+
+  return fen;
 }
 
 } // namespace kairos::engine
