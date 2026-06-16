@@ -21,6 +21,12 @@ struct Game {
   bool operator==(const Game&) const = default;
 };
 
+// TODO[@zmeadows][P0]: implement
+[[nodiscard]] GameHash create_game_hash(const Game& /* unused */) noexcept
+{
+  return 0;
+}
+
 template <Color MOVING_COLOR, bool UPDATE_HASH>
 void KAIROS_FLATTEN_CALLS make_move_internal(Game& game, Move move)
 {
