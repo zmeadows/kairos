@@ -12,12 +12,14 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(doctest)
 
 add_executable(kairos_tests
-    main.cpp
-    prelude.tests.cpp
+    attacks_base.tests.cpp
     bitboard.tests.cpp
     board.tests.cpp
+    main.cpp
+    move.tests.cpp
+    prelude.tests.cpp
     rays.tests.cpp
-    attacks_base.tests.cpp
+    zobrist.tests.cpp
 )
 
 target_compile_definitions(kairos_tests
