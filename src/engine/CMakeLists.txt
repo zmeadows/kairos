@@ -12,6 +12,7 @@ add_library(kairos_engine STATIC
     pins.cpp
     pins.h
     prelude.h
+    process.h
     rays.h
     sliders_classic.h
     sliders_pext.h
