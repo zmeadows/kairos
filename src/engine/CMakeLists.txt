@@ -11,7 +11,6 @@ add_library(kairos_engine STATIC
     notation.h
     pins.cpp
     pins.h
-    prelude.cpp
     prelude.h
     rays.h
     sliders_classic.h
