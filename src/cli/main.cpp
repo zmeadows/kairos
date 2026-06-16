@@ -1,6 +1,6 @@
-#include "bitboard.h"
+// #include "bitboard.h"
 #include "prelude.h"
-#include "rays.h"
+// #include "rays.h"
 
 #include <iostream>
 

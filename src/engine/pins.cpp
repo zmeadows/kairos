@@ -1,5 +1,8 @@
 #include "pins.h"
 
+#include "attacks_sliders.h"
+#include "rays.h"
+
 namespace kairos::engine {
 
 [[nodiscard]] constexpr KAIROS_FLATTEN_CALLS Pins find_pins(

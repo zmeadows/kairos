@@ -37,7 +37,7 @@ void KAIROS_FLATTEN_CALLS make_move_internal(Game& game, Move move)
 
   const PieceType moved_ptype = moved_piece_type(move);
 
-  const auto cancel_castling_rights = [&](CastlingRights to_remove) {
+  constexpr auto cancel_castling_rights = [&](CastlingRights to_remove) {
     if constexpr (UPDATE_HASH) {
       hash_update_castling_rights(game.hash, game.castling_rights);
     }
