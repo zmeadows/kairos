@@ -22,7 +22,7 @@ struct Game {
 };
 
 // TODO[@zmeadows][P0]: implement
-[[nodiscard]] GameHash create_game_hash(const Game& /* unused */) noexcept
+[[nodiscard]] constexpr GameHash create_game_hash(const Game& /* unused */) noexcept
 {
   return 0;
 }
