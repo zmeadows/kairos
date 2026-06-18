@@ -1,5 +1,5 @@
 vim.keymap.set("n", "<F5>", ":CMakeRun<CR>", { desc = "CMakeRun" })
-vim.keymap.set("n", "<F17>", ":CMakeSelectLaunchTarget<CR>", { desc = "CMakeSelectLaunchTarget" })
+vim.keymap.set("n", "<F4>", ":CMakeSelectLaunchTarget<CR>", { desc = "CMakeSelectLaunchTarget" })
 vim.keymap.set("n", "<F6>", ":CMakeSelectBuildTarget<CR>", { desc = "CMakeSelectBuildTarget" })
 vim.keymap.set("n", "<F7>", ":CMakeSelectBuildPreset<CR>", { desc = "CMakeSelectBuildPreset" })
 vim.keymap.set("n", "<F8>", ":CMakeBuild<CR>", { desc = "CMakeBuild" })
