@@ -17,6 +17,7 @@ add_executable(kairos_tests
     board.tests.cpp
     main.cpp
     move.tests.cpp
+    notation.tests.cpp
     prelude.tests.cpp
     rays.tests.cpp
     zobrist.tests.cpp
