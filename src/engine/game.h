@@ -2,6 +2,7 @@
 
 #include "bitboard.h"
 #include "board.h"
+#include "compiler.h"
 #include "maybe.h"
 #include "move.h"
 #include "prelude.h"
@@ -21,10 +22,56 @@ struct Game {
   bool operator==(const Game&) const = default;
 };
 
-// TODO[@zmeadows][P0]: implement
-[[nodiscard]] constexpr GameHash create_game_hash(const Game& /* unused */) noexcept
+[[nodiscard]] constexpr KAIROS_FORCE_INLINE bool should_hash_ep_square(const Game& game) noexcept
 {
-  return 0;
+  if (!game.ep_square.has_value()) {
+    return false;
+  }
+
+  const Square ep_sq = *game.ep_square;
+
+  if (game.to_move == Color::White) {
+    const Bitboard white_pawns = get_pieces(game.board, PieceType::Pawn, Color::White);
+    const Bitboard attackers   = bitboard_shifted(square_bitrep(ep_sq), Direction::SouthEast) |
+                                 bitboard_shifted(square_bitrep(ep_sq), Direction::SouthWest);
+
+    return (white_pawns & attackers) != 0;
+  }
+
+  const Bitboard black_pawns = get_pieces(game.board, PieceType::Pawn, Color::Black);
+  const Bitboard attackers   = bitboard_shifted(square_bitrep(ep_sq), Direction::NorthEast) |
+                               bitboard_shifted(square_bitrep(ep_sq), Direction::NorthWest);
+
+  return (black_pawns & attackers) != 0;
+}
+
+[[nodiscard]] constexpr GameHash create_game_hash(const Game& game) noexcept
+{
+  GameHash hash = 0;
+
+  for (const Color color : COLORS) {
+    for (const PieceType piece_type : PIECE_TYPES) {
+      const Bitboard pieces = get_pieces(game.board, piece_type, color);
+
+      for (Square sq = 0; sq < 64; ++sq) {
+        if ((pieces & square_bitrep(sq)) != 0) {
+          hash_update_piece_square(hash, color, piece_type, sq);
+        }
+      }
+    }
+  }
+
+  hash_update_castling_rights(hash, game.castling_rights);
+
+  if (should_hash_ep_square(game)) {
+    hash_update_ep_square(hash, *game.ep_square);
+  }
+
+  if (game.to_move == Color::Black) {
+    hash_update_color_to_move(hash);
+  }
+
+  return hash;
 }
 
 template <Color MOVING_COLOR, bool UPDATE_HASH>

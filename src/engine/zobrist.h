@@ -35,7 +35,7 @@ inline constexpr auto     CASTLE_KEYS       = comptime_randoms<16>(0xC2B2AE3D27D
 inline constexpr auto     EN_PASSANT_KEYS   = comptime_randoms<8>(0x165667B19E3779F9ULL);
 inline constexpr GameHash BLACK_TO_MOVE_KEY = comptime_randoms<1>(0x85EBCA77C2B2AE63ULL)[0];
 
-KAIROS_FORCE_INLINE void hash_update_piece_square(
+KAIROS_FORCE_INLINE constexpr void hash_update_piece_square(
   GameHash& hash, Color color, PieceType ptype, Square sq) noexcept
 {
   assert(is_valid_square(sq));
@@ -46,14 +46,15 @@ KAIROS_FORCE_INLINE void hash_update_piece_square(
   hash ^= PIECE_KEYS[pidx + cidx + static_cast<std::size_t>(sq)];
 }
 
-KAIROS_FORCE_INLINE void hash_update_castling_rights(GameHash& hash, CastlingRights rights) noexcept
+KAIROS_FORCE_INLINE constexpr void hash_update_castling_rights(
+  GameHash& hash, CastlingRights rights) noexcept
 {
   assert(rights < 16);
 
   hash ^= CASTLE_KEYS[static_cast<std::size_t>(rights)];
 }
 
-KAIROS_FORCE_INLINE void hash_update_ep_square(GameHash& hash, Square epsq) noexcept
+KAIROS_FORCE_INLINE constexpr void hash_update_ep_square(GameHash& hash, Square epsq) noexcept
 {
   assert(is_valid_square(epsq));
 
@@ -61,7 +62,7 @@ KAIROS_FORCE_INLINE void hash_update_ep_square(GameHash& hash, Square epsq) noex
   hash ^= EN_PASSANT_KEYS[static_cast<std::size_t>(file_of(epsq) - 1)];
 }
 
-KAIROS_FORCE_INLINE void hash_update_color_to_move(GameHash& hash) noexcept
+KAIROS_FORCE_INLINE constexpr void hash_update_color_to_move(GameHash& hash) noexcept
 {
   hash ^= BLACK_TO_MOVE_KEY;
 }
