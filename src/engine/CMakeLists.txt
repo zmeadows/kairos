@@ -10,6 +10,7 @@ add_library(kairos_engine STATIC
     move.h
     notation.h
     pins.h
+    positions.h
     prelude.h
     process.h
     rays.h
