@@ -8,18 +8,13 @@
 #include "compiler.h"
 #include "game.h"
 #include "move.h"
-#include "notation.h"
 #include "pins.h"
 #include "prelude.h"
 #include "rays.h"
 
 #include <cstdio>
 #include <cstring>
-#include <optional>
-#include <string>
-#include <string_view>
 #include <utility>
-#include <vector>
 
 namespace kairos::engine {
 
@@ -45,18 +40,6 @@ namespace detail {
 
   assert(false && "Failed to associate square to opponent piece type. Invalid capture square.");
   return PieceType::Pawn;
-}
-
-[[nodiscard]] inline std::optional<Move> move_from_uci(const MoveBuffer& moves, std::string_view uci)
-{
-  for (const Move move : moves) {
-    const std::string move_uci = move_to_uci(move);
-    if (std::string_view{move_uci} == uci) {
-      return move;
-    }
-  }
-
-  return std::nullopt;
 }
 
 } // namespace detail
@@ -399,37 +382,6 @@ KAIROS_FORCE_INLINE void generate_moves(const Game& game, MoveCallback&& callbac
   else {
     generate_moves_internal<Color::Black, FLAGS>(game, std::forward<MoveCallback>(callback));
   }
-}
-
-inline void debug_print_movegen(const Game& game)
-{
-  MoveBuffer moves;
-  generate_moves(game, moves);
-
-  for (const Move move : moves) {
-    const std::string uci = move_to_uci(move);
-    std::puts(uci.c_str());
-  }
-}
-
-template <bool UPDATE_HASH = true>
-bool make_moves_uci(
-  Game& game, std::vector<std::string>::const_iterator moves_begin, std::vector<std::string>::const_iterator moves_end)
-{
-  MoveBuffer moves;
-
-  for (auto it = moves_begin; it != moves_end; ++it) {
-    generate_moves(game, moves);
-
-    const std::optional<Move> move = detail::move_from_uci(moves, *it);
-    if (!move.has_value()) {
-      return false;
-    }
-
-    make_move<UPDATE_HASH>(game, *move);
-  }
-
-  return true;
 }
 
 } // namespace kairos::engine
