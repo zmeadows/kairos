@@ -24,11 +24,6 @@ add_executable(kairos_tests
     zobrist.tests.cpp
 )
 
-target_compile_definitions(kairos_tests
-    PRIVATE
-        DOCTEST_CONFIG_NO_SHORT_MACRO_NAMES
-)
-
 target_link_libraries(kairos_tests
     PRIVATE
         kairos::engine

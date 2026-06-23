@@ -87,46 +87,46 @@ static_assert(!move_is_pawn_promotion(CAPTURE_E4_D5));
 
 } // namespace
 
-DOCTEST_TEST_CASE("move encoding constants are stable")
+TEST_CASE("move encoding constants are stable")
 {
-  DOCTEST_CHECK(MOVE_TO_SHIFT == 0);
-  DOCTEST_CHECK(MOVE_FROM_SHIFT == 6);
-  DOCTEST_CHECK(MOVE_FLAG_SHIFT == 12);
-  DOCTEST_CHECK(MOVE_MOVED_PTYPE_SHIFT == 16);
-  DOCTEST_CHECK(MOVE_CAPTURED_PTYPE_SHIFT == 19);
+  CHECK(MOVE_TO_SHIFT == 0);
+  CHECK(MOVE_FROM_SHIFT == 6);
+  CHECK(MOVE_FLAG_SHIFT == 12);
+  CHECK(MOVE_MOVED_PTYPE_SHIFT == 16);
+  CHECK(MOVE_CAPTURED_PTYPE_SHIFT == 19);
 
-  DOCTEST_CHECK(MOVE_SQUARE_MASK == 0x3F);
-  DOCTEST_CHECK(MOVE_FLAG_MASK == 0xF);
-  DOCTEST_CHECK(MOVE_PTYPE_MASK == 0x7);
+  CHECK(MOVE_SQUARE_MASK == 0x3F);
+  CHECK(MOVE_FLAG_MASK == 0xF);
+  CHECK(MOVE_PTYPE_MASK == 0x7);
 
-  DOCTEST_CHECK(NULL_MOVE == Move{0});
+  CHECK(NULL_MOVE == Move{0});
 }
 
-DOCTEST_TEST_CASE("move flag values are stable")
+TEST_CASE("move flag values are stable")
 {
-  DOCTEST_CHECK(QUIET_FLAG == 0b0000);
-  DOCTEST_CHECK(DOUBLE_PAWN_PUSH_FLAG == 0b0001);
-  DOCTEST_CHECK(KING_CASTLE_FLAG == 0b0010);
-  DOCTEST_CHECK(QUEEN_CASTLE_FLAG == 0b0011);
+  CHECK(QUIET_FLAG == 0b0000);
+  CHECK(DOUBLE_PAWN_PUSH_FLAG == 0b0001);
+  CHECK(KING_CASTLE_FLAG == 0b0010);
+  CHECK(QUEEN_CASTLE_FLAG == 0b0011);
 
-  DOCTEST_CHECK(CAPTURE_FLAG == 0b0100);
-  DOCTEST_CHECK(EP_CAPTURE_FLAG == 0b0101);
+  CHECK(CAPTURE_FLAG == 0b0100);
+  CHECK(EP_CAPTURE_FLAG == 0b0101);
 
-  DOCTEST_CHECK(KNIGHT_PROMO_FLAG == 0b1000);
-  DOCTEST_CHECK(BISHOP_PROMO_FLAG == 0b1001);
-  DOCTEST_CHECK(ROOK_PROMO_FLAG == 0b1010);
-  DOCTEST_CHECK(QUEEN_PROMO_FLAG == 0b1011);
+  CHECK(KNIGHT_PROMO_FLAG == 0b1000);
+  CHECK(BISHOP_PROMO_FLAG == 0b1001);
+  CHECK(ROOK_PROMO_FLAG == 0b1010);
+  CHECK(QUEEN_PROMO_FLAG == 0b1011);
 
-  DOCTEST_CHECK(KNIGHT_PROMO_CAPTURE_FLAG == 0b1100);
-  DOCTEST_CHECK(BISHOP_PROMO_CAPTURE_FLAG == 0b1101);
-  DOCTEST_CHECK(ROOK_PROMO_CAPTURE_FLAG == 0b1110);
-  DOCTEST_CHECK(QUEEN_PROMO_CAPTURE_FLAG == 0b1111);
+  CHECK(KNIGHT_PROMO_CAPTURE_FLAG == 0b1100);
+  CHECK(BISHOP_PROMO_CAPTURE_FLAG == 0b1101);
+  CHECK(ROOK_PROMO_CAPTURE_FLAG == 0b1110);
+  CHECK(QUEEN_PROMO_CAPTURE_FLAG == 0b1111);
 }
 
-DOCTEST_TEST_CASE("is_valid_move_flag accepts only four-bit flags")
+TEST_CASE("is_valid_move_flag accepts only four-bit flags")
 {
   for (U32 flag = 0; flag <= 15; ++flag) {
-    DOCTEST_CHECK(is_valid_move_flag(flag));
+    CHECK(is_valid_move_flag(flag));
   }
 
   DOCTEST_CHECK_FALSE(is_valid_move_flag(16));
@@ -134,41 +134,41 @@ DOCTEST_TEST_CASE("is_valid_move_flag accepts only four-bit flags")
   DOCTEST_CHECK_FALSE(is_valid_move_flag(255));
 }
 
-DOCTEST_TEST_CASE("is_valid_piece_type accepts only defined piece types")
+TEST_CASE("is_valid_piece_type accepts only defined piece types")
 {
-  DOCTEST_CHECK(is_valid_piece_type(PieceType::Pawn));
-  DOCTEST_CHECK(is_valid_piece_type(PieceType::Knight));
-  DOCTEST_CHECK(is_valid_piece_type(PieceType::Bishop));
-  DOCTEST_CHECK(is_valid_piece_type(PieceType::Rook));
-  DOCTEST_CHECK(is_valid_piece_type(PieceType::Queen));
-  DOCTEST_CHECK(is_valid_piece_type(PieceType::King));
+  CHECK(is_valid_piece_type(PieceType::Pawn));
+  CHECK(is_valid_piece_type(PieceType::Knight));
+  CHECK(is_valid_piece_type(PieceType::Bishop));
+  CHECK(is_valid_piece_type(PieceType::Rook));
+  CHECK(is_valid_piece_type(PieceType::Queen));
+  CHECK(is_valid_piece_type(PieceType::King));
 
   DOCTEST_CHECK_FALSE(is_valid_piece_type(static_cast<PieceType>(6)));
   DOCTEST_CHECK_FALSE(is_valid_piece_type(static_cast<PieceType>(7)));
 }
 
-DOCTEST_TEST_CASE("flag_is_capture identifies capture flags")
+TEST_CASE("flag_is_capture identifies capture flags")
 {
   DOCTEST_CHECK_FALSE(flag_is_capture(QUIET_FLAG));
   DOCTEST_CHECK_FALSE(flag_is_capture(DOUBLE_PAWN_PUSH_FLAG));
   DOCTEST_CHECK_FALSE(flag_is_capture(KING_CASTLE_FLAG));
   DOCTEST_CHECK_FALSE(flag_is_capture(QUEEN_CASTLE_FLAG));
 
-  DOCTEST_CHECK(flag_is_capture(CAPTURE_FLAG));
-  DOCTEST_CHECK(flag_is_capture(EP_CAPTURE_FLAG));
+  CHECK(flag_is_capture(CAPTURE_FLAG));
+  CHECK(flag_is_capture(EP_CAPTURE_FLAG));
 
   DOCTEST_CHECK_FALSE(flag_is_capture(KNIGHT_PROMO_FLAG));
   DOCTEST_CHECK_FALSE(flag_is_capture(BISHOP_PROMO_FLAG));
   DOCTEST_CHECK_FALSE(flag_is_capture(ROOK_PROMO_FLAG));
   DOCTEST_CHECK_FALSE(flag_is_capture(QUEEN_PROMO_FLAG));
 
-  DOCTEST_CHECK(flag_is_capture(KNIGHT_PROMO_CAPTURE_FLAG));
-  DOCTEST_CHECK(flag_is_capture(BISHOP_PROMO_CAPTURE_FLAG));
-  DOCTEST_CHECK(flag_is_capture(ROOK_PROMO_CAPTURE_FLAG));
-  DOCTEST_CHECK(flag_is_capture(QUEEN_PROMO_CAPTURE_FLAG));
+  CHECK(flag_is_capture(KNIGHT_PROMO_CAPTURE_FLAG));
+  CHECK(flag_is_capture(BISHOP_PROMO_CAPTURE_FLAG));
+  CHECK(flag_is_capture(ROOK_PROMO_CAPTURE_FLAG));
+  CHECK(flag_is_capture(QUEEN_PROMO_CAPTURE_FLAG));
 }
 
-DOCTEST_TEST_CASE("flag_is_pawn_promotion identifies promotion flags")
+TEST_CASE("flag_is_pawn_promotion identifies promotion flags")
 {
   DOCTEST_CHECK_FALSE(flag_is_pawn_promotion(QUIET_FLAG));
   DOCTEST_CHECK_FALSE(flag_is_pawn_promotion(DOUBLE_PAWN_PUSH_FLAG));
@@ -177,25 +177,25 @@ DOCTEST_TEST_CASE("flag_is_pawn_promotion identifies promotion flags")
   DOCTEST_CHECK_FALSE(flag_is_pawn_promotion(CAPTURE_FLAG));
   DOCTEST_CHECK_FALSE(flag_is_pawn_promotion(EP_CAPTURE_FLAG));
 
-  DOCTEST_CHECK(flag_is_pawn_promotion(KNIGHT_PROMO_FLAG));
-  DOCTEST_CHECK(flag_is_pawn_promotion(BISHOP_PROMO_FLAG));
-  DOCTEST_CHECK(flag_is_pawn_promotion(ROOK_PROMO_FLAG));
-  DOCTEST_CHECK(flag_is_pawn_promotion(QUEEN_PROMO_FLAG));
+  CHECK(flag_is_pawn_promotion(KNIGHT_PROMO_FLAG));
+  CHECK(flag_is_pawn_promotion(BISHOP_PROMO_FLAG));
+  CHECK(flag_is_pawn_promotion(ROOK_PROMO_FLAG));
+  CHECK(flag_is_pawn_promotion(QUEEN_PROMO_FLAG));
 
-  DOCTEST_CHECK(flag_is_pawn_promotion(KNIGHT_PROMO_CAPTURE_FLAG));
-  DOCTEST_CHECK(flag_is_pawn_promotion(BISHOP_PROMO_CAPTURE_FLAG));
-  DOCTEST_CHECK(flag_is_pawn_promotion(ROOK_PROMO_CAPTURE_FLAG));
-  DOCTEST_CHECK(flag_is_pawn_promotion(QUEEN_PROMO_CAPTURE_FLAG));
+  CHECK(flag_is_pawn_promotion(KNIGHT_PROMO_CAPTURE_FLAG));
+  CHECK(flag_is_pawn_promotion(BISHOP_PROMO_CAPTURE_FLAG));
+  CHECK(flag_is_pawn_promotion(ROOK_PROMO_CAPTURE_FLAG));
+  CHECK(flag_is_pawn_promotion(QUEEN_PROMO_CAPTURE_FLAG));
 }
 
-DOCTEST_TEST_CASE("create_move encodes quiet moves")
+TEST_CASE("create_move encodes quiet moves")
 {
   const Move move = create_move(E2, E4, QUIET_FLAG, PieceType::Pawn);
 
-  DOCTEST_CHECK(move_from_square(move) == E2);
-  DOCTEST_CHECK(move_to_square(move) == E4);
-  DOCTEST_CHECK(move_flag(move) == QUIET_FLAG);
-  DOCTEST_CHECK(moved_piece_type(move) == PieceType::Pawn);
+  CHECK(move_from_square(move) == E2);
+  CHECK(move_to_square(move) == E4);
+  CHECK(move_flag(move) == QUIET_FLAG);
+  CHECK(moved_piece_type(move) == PieceType::Pawn);
 
   DOCTEST_CHECK_FALSE(move_is_capture(move));
   DOCTEST_CHECK_FALSE(move_is_pawn_promotion(move));
@@ -205,38 +205,38 @@ DOCTEST_TEST_CASE("create_move encodes quiet moves")
                         (static_cast<U32>(E2) << MOVE_FROM_SHIFT) |
                         (static_cast<U32>(E4) << MOVE_TO_SHIFT);
 
-  DOCTEST_CHECK(move == expected);
+  CHECK(move == expected);
 }
 
-DOCTEST_TEST_CASE("create_move encodes special non-capture moves")
+TEST_CASE("create_move encodes special non-capture moves")
 {
   const Move double_push = create_move(E2, E4, DOUBLE_PAWN_PUSH_FLAG, PieceType::Pawn);
 
-  DOCTEST_CHECK(move_from_square(double_push) == E2);
-  DOCTEST_CHECK(move_to_square(double_push) == E4);
-  DOCTEST_CHECK(move_flag(double_push) == DOUBLE_PAWN_PUSH_FLAG);
-  DOCTEST_CHECK(moved_piece_type(double_push) == PieceType::Pawn);
+  CHECK(move_from_square(double_push) == E2);
+  CHECK(move_to_square(double_push) == E4);
+  CHECK(move_flag(double_push) == DOUBLE_PAWN_PUSH_FLAG);
+  CHECK(moved_piece_type(double_push) == PieceType::Pawn);
   DOCTEST_CHECK_FALSE(move_is_capture(double_push));
   DOCTEST_CHECK_FALSE(move_is_pawn_promotion(double_push));
 
   const Move king_castle = create_move(E1, G1, KING_CASTLE_FLAG, PieceType::King);
 
-  DOCTEST_CHECK(move_from_square(king_castle) == E1);
-  DOCTEST_CHECK(move_to_square(king_castle) == G1);
-  DOCTEST_CHECK(move_flag(king_castle) == KING_CASTLE_FLAG);
-  DOCTEST_CHECK(moved_piece_type(king_castle) == PieceType::King);
+  CHECK(move_from_square(king_castle) == E1);
+  CHECK(move_to_square(king_castle) == G1);
+  CHECK(move_flag(king_castle) == KING_CASTLE_FLAG);
+  CHECK(moved_piece_type(king_castle) == PieceType::King);
   DOCTEST_CHECK_FALSE(move_is_capture(king_castle));
 
   const Move queen_castle = create_move(E8, C8, QUEEN_CASTLE_FLAG, PieceType::King);
 
-  DOCTEST_CHECK(move_from_square(queen_castle) == E8);
-  DOCTEST_CHECK(move_to_square(queen_castle) == C8);
-  DOCTEST_CHECK(move_flag(queen_castle) == QUEEN_CASTLE_FLAG);
-  DOCTEST_CHECK(moved_piece_type(queen_castle) == PieceType::King);
+  CHECK(move_from_square(queen_castle) == E8);
+  CHECK(move_to_square(queen_castle) == C8);
+  CHECK(move_flag(queen_castle) == QUEEN_CASTLE_FLAG);
+  CHECK(moved_piece_type(queen_castle) == PieceType::King);
   DOCTEST_CHECK_FALSE(move_is_capture(queen_castle));
 }
 
-DOCTEST_TEST_CASE("create_move encodes non-capture promotions")
+TEST_CASE("create_move encodes non-capture promotions")
 {
   const std::array<Move, 4> moves{
     create_move(E7, E8, KNIGHT_PROMO_FLAG, PieceType::Pawn),
@@ -253,26 +253,26 @@ DOCTEST_TEST_CASE("create_move encodes non-capture promotions")
   };
 
   for (std::size_t i = 0; i < moves.size(); ++i) {
-    DOCTEST_CHECK(move_from_square(moves[i]) == E7);
-    DOCTEST_CHECK(move_to_square(moves[i]) == E8);
-    DOCTEST_CHECK(move_flag(moves[i]) == flags[i]);
-    DOCTEST_CHECK(moved_piece_type(moves[i]) == PieceType::Pawn);
+    CHECK(move_from_square(moves[i]) == E7);
+    CHECK(move_to_square(moves[i]) == E8);
+    CHECK(move_flag(moves[i]) == flags[i]);
+    CHECK(moved_piece_type(moves[i]) == PieceType::Pawn);
     DOCTEST_CHECK_FALSE(move_is_capture(moves[i]));
-    DOCTEST_CHECK(move_is_pawn_promotion(moves[i]));
+    CHECK(move_is_pawn_promotion(moves[i]));
   }
 }
 
-DOCTEST_TEST_CASE("create_capture_move encodes ordinary captures")
+TEST_CASE("create_capture_move encodes ordinary captures")
 {
   const Move move = create_capture_move(E4, D5, CAPTURE_FLAG, PieceType::Pawn, PieceType::Knight);
 
-  DOCTEST_CHECK(move_from_square(move) == E4);
-  DOCTEST_CHECK(move_to_square(move) == D5);
-  DOCTEST_CHECK(move_flag(move) == CAPTURE_FLAG);
-  DOCTEST_CHECK(moved_piece_type(move) == PieceType::Pawn);
-  DOCTEST_CHECK(captured_piece_type(move) == PieceType::Knight);
+  CHECK(move_from_square(move) == E4);
+  CHECK(move_to_square(move) == D5);
+  CHECK(move_flag(move) == CAPTURE_FLAG);
+  CHECK(moved_piece_type(move) == PieceType::Pawn);
+  CHECK(captured_piece_type(move) == PieceType::Knight);
 
-  DOCTEST_CHECK(move_is_capture(move));
+  CHECK(move_is_capture(move));
   DOCTEST_CHECK_FALSE(move_is_pawn_promotion(move));
 
   const Move expected = (static_cast<U32>(PieceType::Knight) << MOVE_CAPTURED_PTYPE_SHIFT) |
@@ -281,24 +281,24 @@ DOCTEST_TEST_CASE("create_capture_move encodes ordinary captures")
                         (static_cast<U32>(E4) << MOVE_FROM_SHIFT) |
                         (static_cast<U32>(D5) << MOVE_TO_SHIFT);
 
-  DOCTEST_CHECK(move == expected);
+  CHECK(move == expected);
 }
 
-DOCTEST_TEST_CASE("create_capture_move encodes en passant captures")
+TEST_CASE("create_capture_move encodes en passant captures")
 {
   const Move move = create_capture_move(E5, D6, EP_CAPTURE_FLAG, PieceType::Pawn, PieceType::Pawn);
 
-  DOCTEST_CHECK(move_from_square(move) == E5);
-  DOCTEST_CHECK(move_to_square(move) == D6);
-  DOCTEST_CHECK(move_flag(move) == EP_CAPTURE_FLAG);
-  DOCTEST_CHECK(moved_piece_type(move) == PieceType::Pawn);
-  DOCTEST_CHECK(captured_piece_type(move) == PieceType::Pawn);
+  CHECK(move_from_square(move) == E5);
+  CHECK(move_to_square(move) == D6);
+  CHECK(move_flag(move) == EP_CAPTURE_FLAG);
+  CHECK(moved_piece_type(move) == PieceType::Pawn);
+  CHECK(captured_piece_type(move) == PieceType::Pawn);
 
-  DOCTEST_CHECK(move_is_capture(move));
+  CHECK(move_is_capture(move));
   DOCTEST_CHECK_FALSE(move_is_pawn_promotion(move));
 }
 
-DOCTEST_TEST_CASE("create_capture_move encodes promotion captures")
+TEST_CASE("create_capture_move encodes promotion captures")
 {
   const std::array<Move, 4> moves{
     create_capture_move(E7, D8, KNIGHT_PROMO_CAPTURE_FLAG, PieceType::Pawn, PieceType::Rook),
@@ -315,56 +315,56 @@ DOCTEST_TEST_CASE("create_capture_move encodes promotion captures")
   };
 
   for (std::size_t i = 0; i < moves.size(); ++i) {
-    DOCTEST_CHECK(move_from_square(moves[i]) == E7);
-    DOCTEST_CHECK(move_to_square(moves[i]) == D8);
-    DOCTEST_CHECK(move_flag(moves[i]) == flags[i]);
-    DOCTEST_CHECK(moved_piece_type(moves[i]) == PieceType::Pawn);
-    DOCTEST_CHECK(captured_piece_type(moves[i]) == PieceType::Rook);
-    DOCTEST_CHECK(move_is_capture(moves[i]));
-    DOCTEST_CHECK(move_is_pawn_promotion(moves[i]));
+    CHECK(move_from_square(moves[i]) == E7);
+    CHECK(move_to_square(moves[i]) == D8);
+    CHECK(move_flag(moves[i]) == flags[i]);
+    CHECK(moved_piece_type(moves[i]) == PieceType::Pawn);
+    CHECK(captured_piece_type(moves[i]) == PieceType::Rook);
+    CHECK(move_is_capture(moves[i]));
+    CHECK(move_is_pawn_promotion(moves[i]));
   }
 }
 
-DOCTEST_TEST_CASE("move_from_square and move_to_square decode all square values")
+TEST_CASE("move_from_square and move_to_square decode all square values")
 {
   for (Square from = 0; from < 64; ++from) {
     for (Square to = 0; to < 64; ++to) {
       const Move move = create_move(from, to, QUIET_FLAG, PieceType::Knight);
 
-      DOCTEST_CHECK(move_from_square(move) == from);
-      DOCTEST_CHECK(move_to_square(move) == to);
+      CHECK(move_from_square(move) == from);
+      CHECK(move_to_square(move) == to);
     }
   }
 }
 
-DOCTEST_TEST_CASE("moved_piece_type decodes all piece types")
+TEST_CASE("moved_piece_type decodes all piece types")
 {
   for (const PieceType piece_type : PIECE_TYPES) {
     const Move move = create_move(A1, H8, QUIET_FLAG, piece_type);
 
-    DOCTEST_CHECK(moved_piece_type(move) == piece_type);
+    CHECK(moved_piece_type(move) == piece_type);
   }
 }
 
-DOCTEST_TEST_CASE("captured_piece_type decodes all piece types")
+TEST_CASE("captured_piece_type decodes all piece types")
 {
   for (const PieceType captured_type : PIECE_TYPES) {
     const Move move = create_capture_move(A1, H8, CAPTURE_FLAG, PieceType::Queen, captured_type);
 
-    DOCTEST_CHECK(captured_piece_type(move) == captured_type);
+    CHECK(captured_piece_type(move) == captured_type);
   }
 }
 
-DOCTEST_TEST_CASE("MoveBuffer starts empty")
+TEST_CASE("MoveBuffer starts empty")
 {
   const MoveBuffer buffer{};
 
-  DOCTEST_CHECK(buffer.empty());
-  DOCTEST_CHECK(buffer.length() == 0);
-  DOCTEST_CHECK(buffer.begin() == buffer.end());
+  CHECK(buffer.empty());
+  CHECK(buffer.length() == 0);
+  CHECK(buffer.begin() == buffer.end());
 }
 
-DOCTEST_TEST_CASE("MoveBuffer appends and indexes moves")
+TEST_CASE("MoveBuffer appends and indexes moves")
 {
   MoveBuffer buffer{};
 
@@ -377,14 +377,14 @@ DOCTEST_TEST_CASE("MoveBuffer appends and indexes moves")
   buffer.append(third);
 
   DOCTEST_CHECK_FALSE(buffer.empty());
-  DOCTEST_CHECK(buffer.length() == 3);
+  CHECK(buffer.length() == 3);
 
-  DOCTEST_CHECK(buffer[0] == first);
-  DOCTEST_CHECK(buffer[1] == second);
-  DOCTEST_CHECK(buffer[2] == third);
+  CHECK(buffer[0] == first);
+  CHECK(buffer[1] == second);
+  CHECK(buffer[2] == third);
 }
 
-DOCTEST_TEST_CASE("MoveBuffer supports range-for iteration")
+TEST_CASE("MoveBuffer supports range-for iteration")
 {
   MoveBuffer buffer{};
 
@@ -400,38 +400,38 @@ DOCTEST_TEST_CASE("MoveBuffer supports range-for iteration")
   std::size_t         count = 0;
 
   for (const Move move : buffer) {
-    DOCTEST_REQUIRE(count < seen.size());
+    REQUIRE(count < seen.size());
     seen[count] = move;
     ++count;
   }
 
-  DOCTEST_REQUIRE(count == 3);
-  DOCTEST_CHECK(seen[0] == first);
-  DOCTEST_CHECK(seen[1] == second);
-  DOCTEST_CHECK(seen[2] == third);
+  REQUIRE(count == 3);
+  CHECK(seen[0] == first);
+  CHECK(seen[1] == second);
+  CHECK(seen[2] == third);
 }
 
-DOCTEST_TEST_CASE("MoveBuffer clear resets logical length without requiring storage mutation")
+TEST_CASE("MoveBuffer clear resets logical length without requiring storage mutation")
 {
   MoveBuffer buffer{};
 
   buffer.append(create_move(E2, E4, QUIET_FLAG, PieceType::Pawn));
   buffer.append(create_move(G1, F3, QUIET_FLAG, PieceType::Knight));
 
-  DOCTEST_REQUIRE(buffer.length() == 2);
+  REQUIRE(buffer.length() == 2);
 
   buffer.clear();
 
-  DOCTEST_CHECK(buffer.empty());
-  DOCTEST_CHECK(buffer.length() == 0);
-  DOCTEST_CHECK(buffer.begin() == buffer.end());
+  CHECK(buffer.empty());
+  CHECK(buffer.length() == 0);
+  CHECK(buffer.begin() == buffer.end());
 
   buffer.append(create_move(A2, A4, DOUBLE_PAWN_PUSH_FLAG, PieceType::Pawn));
 
-  DOCTEST_CHECK(buffer.length() == 1);
-  DOCTEST_CHECK(move_from_square(buffer[0]) == A2);
-  DOCTEST_CHECK(move_to_square(buffer[0]) == A4);
-  DOCTEST_CHECK(move_flag(buffer[0]) == DOUBLE_PAWN_PUSH_FLAG);
+  CHECK(buffer.length() == 1);
+  CHECK(move_from_square(buffer[0]) == A2);
+  CHECK(move_to_square(buffer[0]) == A4);
+  CHECK(move_flag(buffer[0]) == DOUBLE_PAWN_PUSH_FLAG);
 }
 
 } // namespace kairos::engine

@@ -17,9 +17,9 @@ void check_piece_at(const Game& game, Square sq, Color color, PieceType piece_ty
 {
   const std::optional<Piece> piece = get_piece_at(game.board, sq);
 
-  DOCTEST_REQUIRE(piece.has_value());
-  DOCTEST_CHECK(piece->color == color);
-  DOCTEST_CHECK(piece->type == piece_type);
+  REQUIRE(piece.has_value());
+  CHECK(piece->color == color);
+  CHECK(piece->type == piece_type);
 }
 
 void check_empty_at(const Game& game, Square sq)
@@ -43,7 +43,7 @@ void refresh_hash(Game& game) noexcept
 
 void check_hash_is_current(const Game& game)
 {
-  DOCTEST_CHECK(game.hash == create_game_hash(game));
+  CHECK(game.hash == create_game_hash(game));
 }
 
 void check_incremental_make_move_matches_recomputed(Game start, Move move)
@@ -57,8 +57,8 @@ void check_incremental_make_move_matches_recomputed(Game start, Move move)
   make_move<false>(recomputed, move);
   refresh_hash(recomputed);
 
-  DOCTEST_CHECK(incremental.hash == recomputed.hash);
-  DOCTEST_CHECK(incremental == recomputed);
+  CHECK(incremental.hash == recomputed.hash);
+  CHECK(incremental == recomputed);
 }
 
 } // namespace
@@ -67,34 +67,34 @@ void check_incremental_make_move_matches_recomputed(Game start, Move move)
 // Game defaults
 // =============================================================================
 
-DOCTEST_TEST_CASE("Game default construction creates empty white-to-move state")
+TEST_CASE("Game default construction creates empty white-to-move state")
 {
   const Game game{};
 
-  DOCTEST_CHECK(board_is_valid(game.board));
-  DOCTEST_CHECK(get_occupied(game.board, Color::White) == BITBOARD_EMPTY);
-  DOCTEST_CHECK(get_occupied(game.board, Color::Black) == BITBOARD_EMPTY);
+  CHECK(board_is_valid(game.board));
+  CHECK(get_occupied(game.board, Color::White) == BITBOARD_EMPTY);
+  CHECK(get_occupied(game.board, Color::Black) == BITBOARD_EMPTY);
 
-  DOCTEST_CHECK(game.hash == 0);
+  CHECK(game.hash == 0);
   DOCTEST_CHECK_FALSE(game.ep_square.has_value());
-  DOCTEST_CHECK(game.to_move == Color::White);
-  DOCTEST_CHECK(game.fullmoves == 0);
-  DOCTEST_CHECK(game.halfmove_clock == 0);
-  DOCTEST_CHECK(game.castling_rights == 0);
+  CHECK(game.to_move == Color::White);
+  CHECK(game.fullmoves == 0);
+  CHECK(game.halfmove_clock == 0);
+  CHECK(game.castling_rights == 0);
 }
 
-DOCTEST_TEST_CASE("Game defaulted equality compares full game state")
+TEST_CASE("Game defaulted equality compares full game state")
 {
   Game lhs{};
   Game rhs{};
 
-  DOCTEST_CHECK(lhs == rhs);
+  CHECK(lhs == rhs);
 
   put_piece(rhs, PieceType::Knight, Color::White, G1);
   DOCTEST_CHECK_FALSE(lhs == rhs);
 
   put_piece(lhs, PieceType::Knight, Color::White, G1);
-  DOCTEST_CHECK(lhs == rhs);
+  CHECK(lhs == rhs);
 
   rhs.to_move = Color::Black;
   DOCTEST_CHECK_FALSE(lhs == rhs);
@@ -104,7 +104,7 @@ DOCTEST_TEST_CASE("Game defaulted equality compares full game state")
 // should_hash_ep_square
 // =============================================================================
 
-DOCTEST_TEST_CASE("should_hash_ep_square is false when there is no en-passant square")
+TEST_CASE("should_hash_ep_square is false when there is no en-passant square")
 {
   Game game = make_empty_game(Color::White);
 
@@ -114,7 +114,7 @@ DOCTEST_TEST_CASE("should_hash_ep_square is false when there is no en-passant sq
   DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
 }
 
-DOCTEST_TEST_CASE("should_hash_ep_square detects white pawns that can capture en passant")
+TEST_CASE("should_hash_ep_square detects white pawns that can capture en passant")
 {
   {
     Game game      = make_empty_game(Color::White);
@@ -123,7 +123,7 @@ DOCTEST_TEST_CASE("should_hash_ep_square detects white pawns that can capture en
     DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
 
     put_piece(game, PieceType::Pawn, Color::White, D5);
-    DOCTEST_CHECK(should_hash_ep_square(game));
+    CHECK(should_hash_ep_square(game));
   }
 
   {
@@ -131,7 +131,7 @@ DOCTEST_TEST_CASE("should_hash_ep_square detects white pawns that can capture en
     game.ep_square = MaybeSquare{E6};
 
     put_piece(game, PieceType::Pawn, Color::White, F5);
-    DOCTEST_CHECK(should_hash_ep_square(game));
+    CHECK(should_hash_ep_square(game));
   }
 
   {
@@ -139,11 +139,11 @@ DOCTEST_TEST_CASE("should_hash_ep_square detects white pawns that can capture en
     game.ep_square = MaybeSquare{H6};
 
     put_piece(game, PieceType::Pawn, Color::White, G5);
-    DOCTEST_CHECK(should_hash_ep_square(game));
+    CHECK(should_hash_ep_square(game));
   }
 }
 
-DOCTEST_TEST_CASE("should_hash_ep_square ignores wrong-color pawns")
+TEST_CASE("should_hash_ep_square ignores wrong-color pawns")
 {
   Game game      = make_empty_game(Color::White);
   game.ep_square = MaybeSquare{E6};
@@ -154,7 +154,7 @@ DOCTEST_TEST_CASE("should_hash_ep_square ignores wrong-color pawns")
   DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
 }
 
-DOCTEST_TEST_CASE("should_hash_ep_square detects black pawns that can capture en passant")
+TEST_CASE("should_hash_ep_square detects black pawns that can capture en passant")
 {
   {
     Game game      = make_empty_game(Color::Black);
@@ -163,7 +163,7 @@ DOCTEST_TEST_CASE("should_hash_ep_square detects black pawns that can capture en
     DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
 
     put_piece(game, PieceType::Pawn, Color::Black, D4);
-    DOCTEST_CHECK(should_hash_ep_square(game));
+    CHECK(should_hash_ep_square(game));
   }
 
   {
@@ -171,7 +171,7 @@ DOCTEST_TEST_CASE("should_hash_ep_square detects black pawns that can capture en
     game.ep_square = MaybeSquare{E3};
 
     put_piece(game, PieceType::Pawn, Color::Black, F4);
-    DOCTEST_CHECK(should_hash_ep_square(game));
+    CHECK(should_hash_ep_square(game));
   }
 
   {
@@ -179,7 +179,7 @@ DOCTEST_TEST_CASE("should_hash_ep_square detects black pawns that can capture en
     game.ep_square = MaybeSquare{A3};
 
     put_piece(game, PieceType::Pawn, Color::Black, B4);
-    DOCTEST_CHECK(should_hash_ep_square(game));
+    CHECK(should_hash_ep_square(game));
   }
 }
 
@@ -187,7 +187,7 @@ DOCTEST_TEST_CASE("should_hash_ep_square detects black pawns that can capture en
 // create_game_hash
 // =============================================================================
 
-DOCTEST_TEST_CASE("create_game_hash is deterministic and ignores stored hash field")
+TEST_CASE("create_game_hash is deterministic and ignores stored hash field")
 {
   Game game = make_empty_game(Color::White);
 
@@ -199,13 +199,13 @@ DOCTEST_TEST_CASE("create_game_hash is deterministic and ignores stored hash fie
   const GameHash expected = create_game_hash(game);
 
   game.hash = 0x123456789ABCDEF0ULL;
-  DOCTEST_CHECK(create_game_hash(game) == expected);
+  CHECK(create_game_hash(game) == expected);
 
   game.hash = 0;
-  DOCTEST_CHECK(create_game_hash(game) == expected);
+  CHECK(create_game_hash(game) == expected);
 }
 
-DOCTEST_TEST_CASE("create_game_hash ignores halfmove and fullmove counters")
+TEST_CASE("create_game_hash ignores halfmove and fullmove counters")
 {
   Game lhs = make_empty_game(Color::White);
   put_piece(lhs, PieceType::King, Color::White, E1);
@@ -218,10 +218,10 @@ DOCTEST_TEST_CASE("create_game_hash ignores halfmove and fullmove counters")
   rhs.halfmove_clock = 87;
   rhs.fullmoves      = 301;
 
-  DOCTEST_CHECK(create_game_hash(lhs) == create_game_hash(rhs));
+  CHECK(create_game_hash(lhs) == create_game_hash(rhs));
 }
 
-DOCTEST_TEST_CASE("create_game_hash includes side to move")
+TEST_CASE("create_game_hash includes side to move")
 {
   Game white    = make_empty_game(Color::White);
   Game black    = white;
@@ -230,27 +230,27 @@ DOCTEST_TEST_CASE("create_game_hash includes side to move")
   const GameHash white_hash = create_game_hash(white);
   const GameHash black_hash = create_game_hash(black);
 
-  DOCTEST_CHECK(black_hash == (white_hash ^ BLACK_TO_MOVE_KEY));
-  DOCTEST_CHECK(black_hash != white_hash);
+  CHECK(black_hash == (white_hash ^ BLACK_TO_MOVE_KEY));
+  CHECK(black_hash != white_hash);
 }
 
-DOCTEST_TEST_CASE("create_game_hash includes castling rights")
+TEST_CASE("create_game_hash includes castling rights")
 {
   Game game = make_empty_game(Color::White);
 
   game.castling_rights = 0;
-  DOCTEST_CHECK(create_game_hash(game) == CASTLE_KEYS[0]);
+  CHECK(create_game_hash(game) == CASTLE_KEYS[0]);
 
   game.castling_rights = CASTLE_RIGHTS_WHITE_KINGSIDE;
-  DOCTEST_CHECK(create_game_hash(game) == CASTLE_KEYS[CASTLE_RIGHTS_WHITE_KINGSIDE]);
+  CHECK(create_game_hash(game) == CASTLE_KEYS[CASTLE_RIGHTS_WHITE_KINGSIDE]);
 
   game.castling_rights = CASTLE_RIGHTS_WHITE_KINGSIDE | CASTLE_RIGHTS_WHITE_QUEENSIDE |
                          CASTLE_RIGHTS_BLACK_KINGSIDE | CASTLE_RIGHTS_BLACK_QUEENSIDE;
 
-  DOCTEST_CHECK(create_game_hash(game) == CASTLE_KEYS[15]);
+  CHECK(create_game_hash(game) == CASTLE_KEYS[15]);
 }
 
-DOCTEST_TEST_CASE("create_game_hash matches direct Zobrist composition")
+TEST_CASE("create_game_hash matches direct Zobrist composition")
 {
   Game game = make_empty_game(Color::Black);
 
@@ -269,11 +269,11 @@ DOCTEST_TEST_CASE("create_game_hash matches direct Zobrist composition")
   hash_update_ep_square(expected, E3);
   hash_update_color_to_move(expected);
 
-  DOCTEST_CHECK(should_hash_ep_square(game));
-  DOCTEST_CHECK(create_game_hash(game) == expected);
+  CHECK(should_hash_ep_square(game));
+  CHECK(create_game_hash(game) == expected);
 }
 
-DOCTEST_TEST_CASE("create_game_hash hashes en-passant only when capture is available")
+TEST_CASE("create_game_hash hashes en-passant only when capture is available")
 {
   Game no_attacker      = make_empty_game(Color::Black);
   no_attacker.ep_square = MaybeSquare{E3};
@@ -282,15 +282,15 @@ DOCTEST_TEST_CASE("create_game_hash hashes en-passant only when capture is avail
   put_piece(with_attacker, PieceType::Pawn, Color::Black, D4);
 
   DOCTEST_CHECK_FALSE(should_hash_ep_square(no_attacker));
-  DOCTEST_CHECK(should_hash_ep_square(with_attacker));
+  CHECK(should_hash_ep_square(with_attacker));
 
-  DOCTEST_CHECK(create_game_hash(no_attacker) != create_game_hash(with_attacker));
+  CHECK(create_game_hash(no_attacker) != create_game_hash(with_attacker));
 
   Game same_piece_no_ep      = with_attacker;
   same_piece_no_ep.ep_square = {};
 
-  DOCTEST_CHECK(create_game_hash(no_attacker) == create_game_hash(Game{no_attacker}));
-  DOCTEST_CHECK(create_game_hash(with_attacker) ==
+  CHECK(create_game_hash(no_attacker) == create_game_hash(Game{no_attacker}));
+  CHECK(create_game_hash(with_attacker) ==
                 (create_game_hash(same_piece_no_ep) ^
                   EN_PASSANT_KEYS[static_cast<std::size_t>(file_of(E3) - 1)]));
 }
@@ -299,7 +299,7 @@ DOCTEST_TEST_CASE("create_game_hash hashes en-passant only when capture is avail
 // make_move without incremental hash
 // =============================================================================
 
-DOCTEST_TEST_CASE(
+TEST_CASE(
   "make_move without hash updates moves a quiet piece and leaves stored hash untouched")
 {
   Game game = make_empty_game(Color::White);
@@ -313,19 +313,19 @@ DOCTEST_TEST_CASE(
   check_empty_at(game, G1);
   check_piece_at(game, F3, Color::White, PieceType::Knight);
 
-  DOCTEST_CHECK(game.to_move == Color::Black);
-  DOCTEST_CHECK(game.fullmoves == 1);
-  DOCTEST_CHECK(game.halfmove_clock == 1);
+  CHECK(game.to_move == Color::Black);
+  CHECK(game.fullmoves == 1);
+  CHECK(game.halfmove_clock == 1);
   DOCTEST_CHECK_FALSE(game.ep_square.has_value());
 
-  DOCTEST_CHECK(game.hash == 0xA5A5A5A5A5A5A5A5ULL);
+  CHECK(game.hash == 0xA5A5A5A5A5A5A5A5ULL);
 }
 
 // =============================================================================
 // make_move with incremental hash
 // =============================================================================
 
-DOCTEST_TEST_CASE("make_move with hash updates matches recomputed hash for quiet white move")
+TEST_CASE("make_move with hash updates matches recomputed hash for quiet white move")
 {
   Game game = make_empty_game(Color::White);
   put_piece(game, PieceType::Knight, Color::White, G1);
@@ -335,7 +335,7 @@ DOCTEST_TEST_CASE("make_move with hash updates matches recomputed hash for quiet
   check_incremental_make_move_matches_recomputed(game, move);
 }
 
-DOCTEST_TEST_CASE("make_move with hash updates increments fullmoves after black move")
+TEST_CASE("make_move with hash updates increments fullmoves after black move")
 {
   Game game = make_empty_game(Color::Black);
   put_piece(game, PieceType::Knight, Color::Black, G8);
@@ -349,14 +349,14 @@ DOCTEST_TEST_CASE("make_move with hash updates increments fullmoves after black 
   check_empty_at(game, G8);
   check_piece_at(game, F6, Color::Black, PieceType::Knight);
 
-  DOCTEST_CHECK(game.to_move == Color::White);
-  DOCTEST_CHECK(game.fullmoves == 13);
-  DOCTEST_CHECK(game.halfmove_clock == 1);
+  CHECK(game.to_move == Color::White);
+  CHECK(game.fullmoves == 13);
+  CHECK(game.halfmove_clock == 1);
 
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move with hash updates handles ordinary capture")
+TEST_CASE("make_move with hash updates handles ordinary capture")
 {
   Game game = make_empty_game(Color::White);
   put_piece(game, PieceType::Knight, Color::White, G1);
@@ -371,17 +371,17 @@ DOCTEST_TEST_CASE("make_move with hash updates handles ordinary capture")
   check_empty_at(game, G1);
   check_piece_at(game, F3, Color::White, PieceType::Knight);
 
-  DOCTEST_CHECK(get_pieces(game.board, PieceType::Bishop, Color::Black) == BITBOARD_EMPTY);
-  DOCTEST_CHECK(get_occupied(game.board, Color::Black) == BITBOARD_EMPTY);
+  CHECK(get_pieces(game.board, PieceType::Bishop, Color::Black) == BITBOARD_EMPTY);
+  CHECK(get_occupied(game.board, Color::Black) == BITBOARD_EMPTY);
 
-  DOCTEST_CHECK(game.to_move == Color::Black);
-  DOCTEST_CHECK(game.fullmoves == 1);
-  DOCTEST_CHECK(game.halfmove_clock == 0);
+  CHECK(game.to_move == Color::Black);
+  CHECK(game.fullmoves == 1);
+  CHECK(game.halfmove_clock == 0);
 
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move double pawn push sets hashable en-passant square")
+TEST_CASE("make_move double pawn push sets hashable en-passant square")
 {
   Game game = make_empty_game(Color::White);
   put_piece(game, PieceType::Pawn, Color::White, E2);
@@ -395,18 +395,18 @@ DOCTEST_TEST_CASE("make_move double pawn push sets hashable en-passant square")
   check_empty_at(game, E2);
   check_piece_at(game, E4, Color::White, PieceType::Pawn);
 
-  DOCTEST_REQUIRE(game.ep_square.has_value());
-  DOCTEST_CHECK(*game.ep_square == E3);
-  DOCTEST_CHECK(should_hash_ep_square(game));
+  REQUIRE(game.ep_square.has_value());
+  CHECK(*game.ep_square == E3);
+  CHECK(should_hash_ep_square(game));
 
-  DOCTEST_CHECK(game.to_move == Color::Black);
-  DOCTEST_CHECK(game.fullmoves == 1);
-  DOCTEST_CHECK(game.halfmove_clock == 0);
+  CHECK(game.to_move == Color::Black);
+  CHECK(game.fullmoves == 1);
+  CHECK(game.halfmove_clock == 0);
 
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move double pawn push does not hash non-capturable en-passant square")
+TEST_CASE("make_move double pawn push does not hash non-capturable en-passant square")
 {
   Game game = make_empty_game(Color::White);
   put_piece(game, PieceType::Pawn, Color::White, E2);
@@ -416,14 +416,14 @@ DOCTEST_TEST_CASE("make_move double pawn push does not hash non-capturable en-pa
   const Move move = create_move(E2, E4, DOUBLE_PAWN_PUSH_FLAG, PieceType::Pawn);
   make_move<true>(game, move);
 
-  DOCTEST_REQUIRE(game.ep_square.has_value());
-  DOCTEST_CHECK(*game.ep_square == E3);
+  REQUIRE(game.ep_square.has_value());
+  CHECK(*game.ep_square == E3);
   DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
 
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move clears old non-hashable en-passant square without corrupting hash")
+TEST_CASE("make_move clears old non-hashable en-passant square without corrupting hash")
 {
   Game game = make_empty_game(Color::White);
   put_piece(game, PieceType::Knight, Color::White, G1);
@@ -442,7 +442,7 @@ DOCTEST_TEST_CASE("make_move clears old non-hashable en-passant square without c
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move handles en-passant capture")
+TEST_CASE("make_move handles en-passant capture")
 {
   Game game = make_empty_game(Color::White);
 
@@ -451,7 +451,7 @@ DOCTEST_TEST_CASE("make_move handles en-passant capture")
 
   game.ep_square = MaybeSquare{E6};
 
-  DOCTEST_CHECK(should_hash_ep_square(game));
+  CHECK(should_hash_ep_square(game));
 
   refresh_hash(game);
 
@@ -464,14 +464,14 @@ DOCTEST_TEST_CASE("make_move handles en-passant capture")
   check_piece_at(game, E6, Color::White, PieceType::Pawn);
 
   DOCTEST_CHECK_FALSE(game.ep_square.has_value());
-  DOCTEST_CHECK(game.to_move == Color::Black);
-  DOCTEST_CHECK(game.fullmoves == 1);
-  DOCTEST_CHECK(game.halfmove_clock == 0);
+  CHECK(game.to_move == Color::Black);
+  CHECK(game.fullmoves == 1);
+  CHECK(game.halfmove_clock == 0);
 
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move handles non-capture promotion")
+TEST_CASE("make_move handles non-capture promotion")
 {
   Game game = make_empty_game(Color::White);
   put_piece(game, PieceType::Pawn, Color::White, A7);
@@ -484,14 +484,14 @@ DOCTEST_TEST_CASE("make_move handles non-capture promotion")
   check_empty_at(game, A7);
   check_piece_at(game, A8, Color::White, PieceType::Queen);
 
-  DOCTEST_CHECK(get_pieces(game.board, PieceType::Pawn, Color::White) == BITBOARD_EMPTY);
-  DOCTEST_CHECK(game.to_move == Color::Black);
-  DOCTEST_CHECK(game.halfmove_clock == 0);
+  CHECK(get_pieces(game.board, PieceType::Pawn, Color::White) == BITBOARD_EMPTY);
+  CHECK(game.to_move == Color::Black);
+  CHECK(game.halfmove_clock == 0);
 
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move rook move removes matching castling right")
+TEST_CASE("make_move rook move removes matching castling right")
 {
   Game game = make_empty_game(Color::White);
 
@@ -506,13 +506,13 @@ DOCTEST_TEST_CASE("make_move rook move removes matching castling right")
   check_empty_at(game, H1);
   check_piece_at(game, H2, Color::White, PieceType::Rook);
 
-  DOCTEST_CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_KINGSIDE) == 0);
-  DOCTEST_CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_QUEENSIDE) != 0);
+  CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_KINGSIDE) == 0);
+  CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_QUEENSIDE) != 0);
 
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move rook capture removes opponent castling right")
+TEST_CASE("make_move rook capture removes opponent castling right")
 {
   Game game = make_empty_game(Color::White);
 
@@ -530,13 +530,13 @@ DOCTEST_TEST_CASE("make_move rook capture removes opponent castling right")
   check_empty_at(game, H1);
   check_piece_at(game, H8, Color::White, PieceType::Queen);
 
-  DOCTEST_CHECK((game.castling_rights & CASTLE_RIGHTS_BLACK_KINGSIDE) == 0);
-  DOCTEST_CHECK((game.castling_rights & CASTLE_RIGHTS_BLACK_QUEENSIDE) != 0);
+  CHECK((game.castling_rights & CASTLE_RIGHTS_BLACK_KINGSIDE) == 0);
+  CHECK((game.castling_rights & CASTLE_RIGHTS_BLACK_QUEENSIDE) != 0);
 
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move king move removes both own castling rights")
+TEST_CASE("make_move king move removes both own castling rights")
 {
   Game game = make_empty_game(Color::White);
 
@@ -553,14 +553,14 @@ DOCTEST_TEST_CASE("make_move king move removes both own castling rights")
   check_empty_at(game, E1);
   check_piece_at(game, E2, Color::White, PieceType::King);
 
-  DOCTEST_CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_KINGSIDE) == 0);
-  DOCTEST_CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_QUEENSIDE) == 0);
-  DOCTEST_CHECK((game.castling_rights & CASTLE_RIGHTS_BLACK_KINGSIDE) != 0);
+  CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_KINGSIDE) == 0);
+  CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_QUEENSIDE) == 0);
+  CHECK((game.castling_rights & CASTLE_RIGHTS_BLACK_KINGSIDE) != 0);
 
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move handles white kingside castling")
+TEST_CASE("make_move handles white kingside castling")
 {
   Game game = make_empty_game(Color::White);
 
@@ -579,17 +579,17 @@ DOCTEST_TEST_CASE("make_move handles white kingside castling")
   check_piece_at(game, G1, Color::White, PieceType::King);
   check_piece_at(game, F1, Color::White, PieceType::Rook);
 
-  DOCTEST_CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_KINGSIDE) == 0);
-  DOCTEST_CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_QUEENSIDE) == 0);
+  CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_KINGSIDE) == 0);
+  CHECK((game.castling_rights & CASTLE_RIGHTS_WHITE_QUEENSIDE) == 0);
 
-  DOCTEST_CHECK(game.to_move == Color::Black);
-  DOCTEST_CHECK(game.halfmove_clock == 1);
-  DOCTEST_CHECK(game.fullmoves == 1);
+  CHECK(game.to_move == Color::Black);
+  CHECK(game.halfmove_clock == 1);
+  CHECK(game.fullmoves == 1);
 
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move handles black queenside castling and increments fullmoves")
+TEST_CASE("make_move handles black queenside castling and increments fullmoves")
 {
   Game game = make_empty_game(Color::Black);
 
@@ -610,17 +610,17 @@ DOCTEST_TEST_CASE("make_move handles black queenside castling and increments ful
   check_piece_at(game, C8, Color::Black, PieceType::King);
   check_piece_at(game, D8, Color::Black, PieceType::Rook);
 
-  DOCTEST_CHECK((game.castling_rights & CASTLE_RIGHTS_BLACK_KINGSIDE) == 0);
-  DOCTEST_CHECK((game.castling_rights & CASTLE_RIGHTS_BLACK_QUEENSIDE) == 0);
+  CHECK((game.castling_rights & CASTLE_RIGHTS_BLACK_KINGSIDE) == 0);
+  CHECK((game.castling_rights & CASTLE_RIGHTS_BLACK_QUEENSIDE) == 0);
 
-  DOCTEST_CHECK(game.to_move == Color::White);
-  DOCTEST_CHECK(game.halfmove_clock == 1);
-  DOCTEST_CHECK(game.fullmoves == 24);
+  CHECK(game.to_move == Color::White);
+  CHECK(game.halfmove_clock == 1);
+  CHECK(game.fullmoves == 24);
 
   check_hash_is_current(game);
 }
 
-DOCTEST_TEST_CASE("make_move incremental hash matches recomputed hash across representative moves")
+TEST_CASE("make_move incremental hash matches recomputed hash across representative moves")
 {
   {
     Game game = make_empty_game(Color::White);

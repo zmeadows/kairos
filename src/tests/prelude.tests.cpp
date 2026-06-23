@@ -64,85 +64,85 @@ static_assert(!is_slider(PieceType::King));
 
 } // namespace
 
-DOCTEST_TEST_CASE("prelude exposes engine identity and version")
+TEST_CASE("prelude exposes engine identity and version")
 {
-  DOCTEST_CHECK(engine_name() == std::string_view{"kairos"});
+  CHECK(engine_name() == std::string_view{"kairos"});
 
-  DOCTEST_CHECK(version_major() == KAIROS_VERSION_MAJOR);
-  DOCTEST_CHECK(version_minor() == KAIROS_VERSION_MINOR);
-  DOCTEST_CHECK(version_patch() == KAIROS_VERSION_PATCH);
-  DOCTEST_CHECK(version_string() == std::string_view{KAIROS_VERSION_STRING});
+  CHECK(version_major() == KAIROS_VERSION_MAJOR);
+  CHECK(version_minor() == KAIROS_VERSION_MINOR);
+  CHECK(version_patch() == KAIROS_VERSION_PATCH);
+  CHECK(version_string() == std::string_view{KAIROS_VERSION_STRING});
 }
 
-DOCTEST_TEST_CASE("square validity covers only 0 through 63")
+TEST_CASE("square validity covers only 0 through 63")
 {
   DOCTEST_CHECK_FALSE(is_valid_square(-2));
   DOCTEST_CHECK_FALSE(is_valid_square(-1));
 
   for (Square sq = 0; sq < 64; ++sq) {
-    DOCTEST_CHECK(is_valid_square(sq));
+    CHECK(is_valid_square(sq));
   }
 
   DOCTEST_CHECK_FALSE(is_valid_square(64));
   DOCTEST_CHECK_FALSE(is_valid_square(65));
 }
 
-DOCTEST_TEST_CASE("rank_of returns one-based rank")
+TEST_CASE("rank_of returns one-based rank")
 {
-  DOCTEST_CHECK(rank_of(H1) == 1);
-  DOCTEST_CHECK(rank_of(A1) == 1);
+  CHECK(rank_of(H1) == 1);
+  CHECK(rank_of(A1) == 1);
 
-  DOCTEST_CHECK(rank_of(H2) == 2);
-  DOCTEST_CHECK(rank_of(A2) == 2);
+  CHECK(rank_of(H2) == 2);
+  CHECK(rank_of(A2) == 2);
 
-  DOCTEST_CHECK(rank_of(E4) == 4);
-  DOCTEST_CHECK(rank_of(D5) == 5);
+  CHECK(rank_of(E4) == 4);
+  CHECK(rank_of(D5) == 5);
 
-  DOCTEST_CHECK(rank_of(H8) == 8);
-  DOCTEST_CHECK(rank_of(A8) == 8);
+  CHECK(rank_of(H8) == 8);
+  CHECK(rank_of(A8) == 8);
 }
 
-DOCTEST_TEST_CASE("file_of returns one-based file where a is 1 and h is 8")
+TEST_CASE("file_of returns one-based file where a is 1 and h is 8")
 {
-  DOCTEST_CHECK(file_of(A1) == 1);
-  DOCTEST_CHECK(file_of(B1) == 2);
-  DOCTEST_CHECK(file_of(C1) == 3);
-  DOCTEST_CHECK(file_of(D1) == 4);
-  DOCTEST_CHECK(file_of(E1) == 5);
-  DOCTEST_CHECK(file_of(F1) == 6);
-  DOCTEST_CHECK(file_of(G1) == 7);
-  DOCTEST_CHECK(file_of(H1) == 8);
+  CHECK(file_of(A1) == 1);
+  CHECK(file_of(B1) == 2);
+  CHECK(file_of(C1) == 3);
+  CHECK(file_of(D1) == 4);
+  CHECK(file_of(E1) == 5);
+  CHECK(file_of(F1) == 6);
+  CHECK(file_of(G1) == 7);
+  CHECK(file_of(H1) == 8);
 
-  DOCTEST_CHECK(file_of(A8) == 1);
-  DOCTEST_CHECK(file_of(E4) == 5);
-  DOCTEST_CHECK(file_of(H8) == 8);
+  CHECK(file_of(A8) == 1);
+  CHECK(file_of(E4) == 5);
+  CHECK(file_of(H8) == 8);
 }
 
-DOCTEST_TEST_CASE("square constants use H-file to A-file indexing")
+TEST_CASE("square constants use H-file to A-file indexing")
 {
-  DOCTEST_CHECK(H1 == 0);
-  DOCTEST_CHECK(G1 == 1);
-  DOCTEST_CHECK(F1 == 2);
-  DOCTEST_CHECK(E1 == 3);
-  DOCTEST_CHECK(D1 == 4);
-  DOCTEST_CHECK(C1 == 5);
-  DOCTEST_CHECK(B1 == 6);
-  DOCTEST_CHECK(A1 == 7);
+  CHECK(H1 == 0);
+  CHECK(G1 == 1);
+  CHECK(F1 == 2);
+  CHECK(E1 == 3);
+  CHECK(D1 == 4);
+  CHECK(C1 == 5);
+  CHECK(B1 == 6);
+  CHECK(A1 == 7);
 
-  DOCTEST_CHECK(H2 == 8);
-  DOCTEST_CHECK(A2 == 15);
+  CHECK(H2 == 8);
+  CHECK(A2 == 15);
 
-  DOCTEST_CHECK(H8 == 56);
-  DOCTEST_CHECK(G8 == 57);
-  DOCTEST_CHECK(F8 == 58);
-  DOCTEST_CHECK(E8 == 59);
-  DOCTEST_CHECK(D8 == 60);
-  DOCTEST_CHECK(C8 == 61);
-  DOCTEST_CHECK(B8 == 62);
-  DOCTEST_CHECK(A8 == 63);
+  CHECK(H8 == 56);
+  CHECK(G8 == 57);
+  CHECK(F8 == 58);
+  CHECK(E8 == 59);
+  CHECK(D8 == 60);
+  CHECK(C8 == 61);
+  CHECK(B8 == 62);
+  CHECK(A8 == 63);
 }
 
-DOCTEST_TEST_CASE("all square constants are unique and contiguous")
+TEST_CASE("all square constants are unique and contiguous")
 {
   constexpr std::array<Square, 64> squares{
     H1,
@@ -212,95 +212,95 @@ DOCTEST_TEST_CASE("all square constants are unique and contiguous")
   };
 
   for (std::size_t i = 0; i < squares.size(); ++i) {
-    DOCTEST_CHECK(squares[i] == static_cast<Square>(i));
-    DOCTEST_CHECK(is_valid_square(squares[i]));
+    CHECK(squares[i] == static_cast<Square>(i));
+    CHECK(is_valid_square(squares[i]));
   }
 }
 
-DOCTEST_TEST_CASE("castling rights bit layout is stable")
+TEST_CASE("castling rights bit layout is stable")
 {
-  DOCTEST_CHECK(CASTLE_RIGHTS_WHITE_KINGSIDE == 0b0001);
-  DOCTEST_CHECK(CASTLE_RIGHTS_WHITE_QUEENSIDE == 0b0010);
-  DOCTEST_CHECK(CASTLE_RIGHTS_WHITE_BOTH == 0b0011);
+  CHECK(CASTLE_RIGHTS_WHITE_KINGSIDE == 0b0001);
+  CHECK(CASTLE_RIGHTS_WHITE_QUEENSIDE == 0b0010);
+  CHECK(CASTLE_RIGHTS_WHITE_BOTH == 0b0011);
 
-  DOCTEST_CHECK(CASTLE_RIGHTS_BLACK_KINGSIDE == 0b0100);
-  DOCTEST_CHECK(CASTLE_RIGHTS_BLACK_QUEENSIDE == 0b1000);
-  DOCTEST_CHECK(CASTLE_RIGHTS_BLACK_BOTH == 0b1100);
+  CHECK(CASTLE_RIGHTS_BLACK_KINGSIDE == 0b0100);
+  CHECK(CASTLE_RIGHTS_BLACK_QUEENSIDE == 0b1000);
+  CHECK(CASTLE_RIGHTS_BLACK_BOTH == 0b1100);
 }
 
-DOCTEST_TEST_CASE("remove_castling_rights clears selected bits")
+TEST_CASE("remove_castling_rights clears selected bits")
 {
   CastlingRights rights = CASTLE_RIGHTS_WHITE_BOTH | CASTLE_RIGHTS_BLACK_BOTH;
 
   remove_castling_rights(rights, CASTLE_RIGHTS_WHITE_KINGSIDE);
-  DOCTEST_CHECK(rights == 0b1110);
+  CHECK(rights == 0b1110);
 
   remove_castling_rights(rights, CASTLE_RIGHTS_BLACK_QUEENSIDE);
-  DOCTEST_CHECK(rights == 0b0110);
+  CHECK(rights == 0b0110);
 
   remove_castling_rights(rights, CASTLE_RIGHTS_WHITE_QUEENSIDE | CASTLE_RIGHTS_BLACK_KINGSIDE);
-  DOCTEST_CHECK(rights == 0b0000);
+  CHECK(rights == 0b0000);
 }
 
-DOCTEST_TEST_CASE("castle path masks match square-index convention")
+TEST_CASE("castle path masks match square-index convention")
 {
-  DOCTEST_CHECK(WHITE_KINGSIDE_CASTLE_PATH == ((Bitboard{1} << G1) | (Bitboard{1} << F1)));
-  DOCTEST_CHECK(BLACK_KINGSIDE_CASTLE_PATH == ((Bitboard{1} << G8) | (Bitboard{1} << F8)));
+  CHECK(WHITE_KINGSIDE_CASTLE_PATH == ((Bitboard{1} << G1) | (Bitboard{1} << F1)));
+  CHECK(BLACK_KINGSIDE_CASTLE_PATH == ((Bitboard{1} << G8) | (Bitboard{1} << F8)));
 
-  DOCTEST_CHECK(WHITE_QUEENSIDE_CASTLE_PATH ==
+  CHECK(WHITE_QUEENSIDE_CASTLE_PATH ==
                 ((Bitboard{1} << D1) | (Bitboard{1} << C1) | (Bitboard{1} << B1)));
 
-  DOCTEST_CHECK(BLACK_QUEENSIDE_CASTLE_PATH ==
+  CHECK(BLACK_QUEENSIDE_CASTLE_PATH ==
                 ((Bitboard{1} << D8) | (Bitboard{1} << C8) | (Bitboard{1} << B8)));
 
-  DOCTEST_CHECK(WHITE_QUEENSIDE_CASTLE_SAFETY_REQ == ((Bitboard{1} << D1) | (Bitboard{1} << C1)));
+  CHECK(WHITE_QUEENSIDE_CASTLE_SAFETY_REQ == ((Bitboard{1} << D1) | (Bitboard{1} << C1)));
 
-  DOCTEST_CHECK(BLACK_QUEENSIDE_CASTLE_SAFETY_REQ == ((Bitboard{1} << D8) | (Bitboard{1} << C8)));
+  CHECK(BLACK_QUEENSIDE_CASTLE_SAFETY_REQ == ((Bitboard{1} << D8) | (Bitboard{1} << C8)));
 }
 
-DOCTEST_TEST_CASE("colors are ordered and invertible")
+TEST_CASE("colors are ordered and invertible")
 {
-  DOCTEST_REQUIRE(COLORS.size() == 2);
+  REQUIRE(COLORS.size() == 2);
 
-  DOCTEST_CHECK(COLORS[0] == Color::White);
-  DOCTEST_CHECK(COLORS[1] == Color::Black);
+  CHECK(COLORS[0] == Color::White);
+  CHECK(COLORS[1] == Color::Black);
 
-  DOCTEST_CHECK(!Color::White == Color::Black);
-  DOCTEST_CHECK(!Color::Black == Color::White);
+  CHECK(!Color::White == Color::Black);
+  CHECK(!Color::Black == Color::White);
 
   for (const Color color : COLORS) {
-    DOCTEST_CHECK(!!color == color);
+    CHECK(!!color == color);
   }
 }
 
-DOCTEST_TEST_CASE("piece types are ordered and slider classification is correct")
+TEST_CASE("piece types are ordered and slider classification is correct")
 {
-  DOCTEST_REQUIRE(PIECE_TYPES.size() == 6);
+  REQUIRE(PIECE_TYPES.size() == 6);
 
-  DOCTEST_CHECK(PIECE_TYPES[0] == PieceType::Pawn);
-  DOCTEST_CHECK(PIECE_TYPES[1] == PieceType::Knight);
-  DOCTEST_CHECK(PIECE_TYPES[2] == PieceType::Bishop);
-  DOCTEST_CHECK(PIECE_TYPES[3] == PieceType::Rook);
-  DOCTEST_CHECK(PIECE_TYPES[4] == PieceType::Queen);
-  DOCTEST_CHECK(PIECE_TYPES[5] == PieceType::King);
+  CHECK(PIECE_TYPES[0] == PieceType::Pawn);
+  CHECK(PIECE_TYPES[1] == PieceType::Knight);
+  CHECK(PIECE_TYPES[2] == PieceType::Bishop);
+  CHECK(PIECE_TYPES[3] == PieceType::Rook);
+  CHECK(PIECE_TYPES[4] == PieceType::Queen);
+  CHECK(PIECE_TYPES[5] == PieceType::King);
 
   DOCTEST_CHECK_FALSE(is_slider(PieceType::Pawn));
   DOCTEST_CHECK_FALSE(is_slider(PieceType::Knight));
-  DOCTEST_CHECK(is_slider(PieceType::Bishop));
-  DOCTEST_CHECK(is_slider(PieceType::Rook));
-  DOCTEST_CHECK(is_slider(PieceType::Queen));
+  CHECK(is_slider(PieceType::Bishop));
+  CHECK(is_slider(PieceType::Rook));
+  CHECK(is_slider(PieceType::Queen));
   DOCTEST_CHECK_FALSE(is_slider(PieceType::King));
 }
 
-DOCTEST_TEST_CASE("piece is aggregate comparable by fields")
+TEST_CASE("piece is aggregate comparable by fields")
 {
   const Piece white_queen{
     .color = Color::White,
     .type  = PieceType::Queen,
   };
 
-  DOCTEST_CHECK(white_queen.color == Color::White);
-  DOCTEST_CHECK(white_queen.type == PieceType::Queen);
+  CHECK(white_queen.color == Color::White);
+  CHECK(white_queen.type == PieceType::Queen);
 }
 
 } // namespace kairos::engine
