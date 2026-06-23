@@ -21,6 +21,7 @@ add_executable(kairos_tests
     main.cpp
     move_test.cpp
     notation_test.cpp
+    pins_test.cpp
     prelude_test.cpp
     rays_test.cpp
     zobrist_test.cpp
