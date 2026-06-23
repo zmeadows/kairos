@@ -12,7 +12,7 @@
 #include <string>
 #include <string_view>
 
-namespace kairos::engine::internal {
+namespace kairos::engine::detail {
 
 template <std::unsigned_integral T>
 [[nodiscard]] constexpr bool parse_uint(std::string_view text, T& out) noexcept
@@ -97,10 +97,7 @@ struct FenFields {
     return fields[idx];
   }
 
-  [[nodiscard]] constexpr bool valid_field_count() const noexcept
-  {
-    return count == 4 || count == 6;
-  }
+  [[nodiscard]] constexpr bool valid_field_count() const noexcept { return count == 4 || count == 6; }
 };
 
 [[nodiscard]] constexpr FenFields split_fen_fields_strict(std::string_view fen) noexcept
@@ -181,7 +178,7 @@ struct FenFields {
   }
 }
 
-} // namespace kairos::engine::internal
+} // namespace kairos::engine::detail
 
 namespace kairos::engine {
 
@@ -189,7 +186,7 @@ namespace kairos::engine {
 {
   assert(is_valid_square(sq));
 
-  const auto& name = internal::SQUARE_NAMES[static_cast<std::size_t>(sq)];
+  const auto& name = detail::SQUARE_NAMES[static_cast<std::size_t>(sq)];
   return std::string_view{name.data(), 2};
 }
 
@@ -220,6 +217,7 @@ namespace kairos::engine {
 }
 
 // TODO[@zmeadows][P0]: decide error handling strategy
+// TODO[@zmeadows][P1]: verify correct castling rights (king un-moved, etc)
 [[nodiscard]] constexpr std::optional<Game> game_from_fen(std::string_view fen_str) noexcept
 {
   if (fen_str.length() == 0) [[unlikely]] {
@@ -231,7 +229,7 @@ namespace kairos::engine {
     return {};
   }
 
-  const internal::FenFields fen = internal::split_fen_fields_strict(fen_str);
+  const detail::FenFields fen = detail::split_fen_fields_strict(fen_str);
   // We consider a FEN string valid even if it doesn't specify half and/or full move counts,
   // in which case they are set to 0 and 1 respectively, as at the start of a game.
   if (!fen.valid_field_count()) {
@@ -268,7 +266,7 @@ namespace kairos::engine {
         continue;
       }
 
-      if (!internal::is_fen_piece_char(ch)) [[unlikely]] {
+      if (!detail::is_fen_piece_char(ch)) [[unlikely]] {
         KAIROS_LOG_WARN("Invalid FEN piece character.");
         return {};
       }
@@ -278,8 +276,8 @@ namespace kairos::engine {
         return {};
       }
 
-      const Color     color      = internal::is_ascii_upper(ch) ? Color::White : Color::Black;
-      const PieceType piece_type = internal::fen_piece_type(ch);
+      const Color     color      = detail::is_ascii_upper(ch) ? Color::White : Color::Black;
+      const PieceType piece_type = detail::fen_piece_type(ch);
       const Square    sq         = (rank * 8) + (7 - file);
 
       const Bitboard bit = square_bitrep(sq);
@@ -398,7 +396,7 @@ namespace kairos::engine {
   }
 
   if (fen.count >= 5) [[likely]] {
-    if (!internal::parse_uint(fen[4], game.halfmove_clock)) {
+    if (!detail::parse_uint(fen[4], game.halfmove_clock)) {
       KAIROS_LOG_WARN("Invalid half move clock");
       return {};
     }
@@ -408,7 +406,7 @@ namespace kairos::engine {
   }
 
   if (fen.count >= 6) [[likely]] {
-    if (!internal::parse_uint(fen[5], game.fullmoves) || game.fullmoves == 0) {
+    if (!detail::parse_uint(fen[5], game.fullmoves) || game.fullmoves == 0) {
       KAIROS_LOG_WARN("Invalid full move clock");
       return {};
     }

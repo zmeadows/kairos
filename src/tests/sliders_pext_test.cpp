@@ -10,12 +10,6 @@ namespace kairos::engine {
 
 namespace {
 
-void ensure_pext_initialized()
-{
-  init_pext_tables();
-  REQUIRE(pext_tables_initialized());
-}
-
 void check_rook_pext_matches_classic(Square sq, Bitboard occupied)
 {
   CAPTURE(sq);
@@ -46,9 +40,6 @@ void check_all_squares_match_classic(Bitboard occupied)
 
 TEST_CASE("PEXT slider tables initialize successfully and idempotently")
 {
-  init_pext_tables();
-  CHECK(pext_tables_initialized());
-
   init_pext_tables();
   CHECK(pext_tables_initialized());
 }
@@ -92,16 +83,12 @@ TEST_CASE("PEXT bishop relevant masks exclude diagonal ray endpoints")
 
 TEST_CASE("PEXT slider attacks match classic attacks on empty and full boards")
 {
-  ensure_pext_initialized();
-
   check_all_squares_match_classic(BITBOARD_EMPTY);
   check_all_squares_match_classic(BITBOARD_FULL);
 }
 
 TEST_CASE("PEXT slider attacks match classic attacks on representative occupancies")
 {
-  ensure_pext_initialized();
-
   constexpr std::array<Bitboard, 12> occupancies = {
     set_bits(E6, E2, G4, C4, F5, C6, G2, D3),
     set_bits(H1, A1, H8, A8, E4, D5, B2, G7),
@@ -124,37 +111,30 @@ TEST_CASE("PEXT slider attacks match classic attacks on representative occupanci
 
 TEST_CASE("PEXT rook attacks match classic attacks for every relevant occupancy subset")
 {
-  ensure_pext_initialized();
-
   for (Square sq = 0; sq < 64; ++sq) {
     CAPTURE(sq);
 
     const Bitboard mask = rook_relevant_occupancy_mask(sq);
 
-    for_each_occupancy_subset(mask,
-      [&](Bitboard relevant_occupied) { check_rook_pext_matches_classic(sq, relevant_occupied); });
+    for_each_occupancy_subset(
+      mask, [&](Bitboard relevant_occupied) { check_rook_pext_matches_classic(sq, relevant_occupied); });
   }
 }
 
 TEST_CASE("PEXT bishop attacks match classic attacks for every relevant occupancy subset")
 {
-  ensure_pext_initialized();
-
   for (Square sq = 0; sq < 64; ++sq) {
     CAPTURE(sq);
 
     const Bitboard mask = bishop_relevant_occupancy_mask(sq);
 
-    for_each_occupancy_subset(mask, [&](Bitboard relevant_occupied) {
-      check_bishop_pext_matches_classic(sq, relevant_occupied);
-    });
+    for_each_occupancy_subset(
+      mask, [&](Bitboard relevant_occupied) { check_bishop_pext_matches_classic(sq, relevant_occupied); });
   }
 }
 
 TEST_CASE("PEXT rook attacks ignore occupancy outside the relevant rook mask")
 {
-  ensure_pext_initialized();
-
   constexpr std::array<Bitboard, 3> noise_patterns = {
     BITBOARD_FULL,
     Bitboard{0xAA55AA55AA55AA55ULL},
@@ -177,8 +157,6 @@ TEST_CASE("PEXT rook attacks ignore occupancy outside the relevant rook mask")
 
 TEST_CASE("PEXT bishop attacks ignore occupancy outside the relevant bishop mask")
 {
-  ensure_pext_initialized();
-
   constexpr std::array<Bitboard, 3> noise_patterns = {
     BITBOARD_FULL,
     Bitboard{0x55AA55AA55AA55AAULL},

@@ -16,10 +16,7 @@ struct Pins {
   // constraint_by_square[sq] is meaningful only if sq is in diagonal|orthogonal.
   Bitboard constraint_by_square[64]{}; // NOLINT(modernize-avoid-c-arrays)
 
-  [[nodiscard]] KAIROS_FORCE_INLINE Bitboard pinned() const noexcept
-  {
-    return diagonal | orthogonal;
-  }
+  [[nodiscard]] KAIROS_FORCE_INLINE Bitboard pinned() const noexcept { return diagonal | orthogonal; }
 
   [[nodiscard]] KAIROS_FORCE_INLINE bool is_pinned(Square sq) const noexcept
   {
@@ -49,11 +46,9 @@ struct Pins {
   const Square king_square = bitboard_bsf(king_bb);
 
   {
-    const Bitboard op_rq =
-      get_pieces(board, Rook, opponent_color) | get_pieces(board, Queen, opponent_color);
+    const Bitboard op_rq = get_pieces(board, Rook, opponent_color) | get_pieces(board, Queen, opponent_color);
 
-    const Bitboard pinners =
-      xray_rook_attacks(occupied_squares, friendly_pieces, king_square) & op_rq;
+    const Bitboard pinners = xray_rook_attacks(occupied_squares, friendly_pieces, king_square) & op_rq;
 
     serialize(pinners, [&](Square pinner_square) {
       const Bitboard constraint = ray_between_squares(king_square, pinner_square);
@@ -69,11 +64,9 @@ struct Pins {
   }
 
   {
-    const Bitboard op_bq =
-      get_pieces(board, Bishop, opponent_color) | get_pieces(board, Queen, opponent_color);
+    const Bitboard op_bq = get_pieces(board, Bishop, opponent_color) | get_pieces(board, Queen, opponent_color);
 
-    const Bitboard pinners =
-      xray_bishop_attacks(occupied_squares, friendly_pieces, king_square) & op_bq;
+    const Bitboard pinners = xray_bishop_attacks(occupied_squares, friendly_pieces, king_square) & op_bq;
 
     serialize(pinners, [&](Square pinner_square) {
       const Bitboard constraint = ray_between_squares(king_square, pinner_square);

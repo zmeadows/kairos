@@ -16,7 +16,7 @@ namespace kairos::engine {
 
     if ((maybe_piece.has_value() || wrapped_across_row) && empty_tally > 0) {
       assert(empty_tally >= 1 && empty_tally <= 8);
-      fen.push_back(internal::digit_char(empty_tally));
+      fen.push_back(detail::digit_char(empty_tally));
       empty_tally = 0;
     }
 
@@ -56,7 +56,7 @@ namespace kairos::engine {
       }
 
       if (piece.color == Color::White) {
-        letter = internal::ascii_toupper(letter);
+        letter = detail::ascii_toupper(letter);
       }
 
       fen.push_back(letter);
@@ -68,7 +68,7 @@ namespace kairos::engine {
 
   if (empty_tally > 0) {
     assert(empty_tally >= 1 && empty_tally <= 8);
-    fen.push_back(internal::digit_char(empty_tally));
+    fen.push_back(detail::digit_char(empty_tally));
   }
 
   if (game.to_move == Color::White) {

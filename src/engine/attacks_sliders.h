@@ -9,7 +9,7 @@ namespace kairos::engine {
 
 enum class SliderAlgorithm : U8 { Classic, PEXT };
 
-constexpr SliderAlgorithm DEFAULT_SA = SliderAlgorithm::Classic;
+constexpr SliderAlgorithm DEFAULT_SA = SliderAlgorithm::PEXT;
 
 template <SliderAlgorithm SA = DEFAULT_SA>
 [[nodiscard]] KAIROS_FORCE_INLINE Bitboard bishop_attacks(Square sq, Bitboard occupied) noexcept

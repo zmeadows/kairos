@@ -62,54 +62,53 @@ void check_piece(const Game& game, Square sq, Color color, PieceType type)
 TEST_CASE("notation internal digit_char maps 0 through 9")
 {
   for (std::size_t i = 0; i < 10; ++i) {
-    CHECK(internal::digit_char(i) == static_cast<char>('0' + static_cast<int>(i)));
+    CHECK(detail::digit_char(i) == static_cast<char>('0' + static_cast<int>(i)));
   }
 }
 
 TEST_CASE("notation internal ascii helpers are ascii-only")
 {
-  static_assert(internal::is_ascii_upper('A'));
-  static_assert(internal::is_ascii_upper('Z'));
-  static_assert(!internal::is_ascii_upper('a'));
-  static_assert(!internal::is_ascii_upper('0'));
+  static_assert(detail::is_ascii_upper('A'));
+  static_assert(detail::is_ascii_upper('Z'));
+  static_assert(!detail::is_ascii_upper('a'));
+  static_assert(!detail::is_ascii_upper('0'));
 
-  static_assert(internal::ascii_tolower('A') == 'a');
-  static_assert(internal::ascii_tolower('Z') == 'z');
-  static_assert(internal::ascii_tolower('a') == 'a');
-  static_assert(internal::ascii_tolower('1') == '1');
+  static_assert(detail::ascii_tolower('A') == 'a');
+  static_assert(detail::ascii_tolower('Z') == 'z');
+  static_assert(detail::ascii_tolower('a') == 'a');
+  static_assert(detail::ascii_tolower('1') == '1');
 
-  static_assert(internal::ascii_toupper('a') == 'A');
-  static_assert(internal::ascii_toupper('z') == 'Z');
-  static_assert(internal::ascii_toupper('A') == 'A');
-  static_assert(internal::ascii_toupper('1') == '1');
+  static_assert(detail::ascii_toupper('a') == 'A');
+  static_assert(detail::ascii_toupper('z') == 'Z');
+  static_assert(detail::ascii_toupper('A') == 'A');
+  static_assert(detail::ascii_toupper('1') == '1');
 }
 
 TEST_CASE("notation internal parse_uint parses unsigned decimal values")
 {
   U32 value32 = 0;
 
-  CHECK(internal::parse_uint("0", value32));
+  CHECK(detail::parse_uint("0", value32));
   CHECK(value32 == 0);
 
-  CHECK(internal::parse_uint("12345", value32));
+  CHECK(detail::parse_uint("12345", value32));
   CHECK(value32 == 12345);
 
   U8 value8 = 0;
 
-  CHECK(internal::parse_uint("255", value8));
+  CHECK(detail::parse_uint("255", value8));
   CHECK(static_cast<int>(value8) == 255);
 
-  CHECK_FALSE(internal::parse_uint("", value32));
-  CHECK_FALSE(internal::parse_uint("12x", value32));
-  CHECK_FALSE(internal::parse_uint("-1", value32));
-  CHECK_FALSE(internal::parse_uint("256", value8));
+  CHECK_FALSE(detail::parse_uint("", value32));
+  CHECK_FALSE(detail::parse_uint("12x", value32));
+  CHECK_FALSE(detail::parse_uint("-1", value32));
+  CHECK_FALSE(detail::parse_uint("256", value8));
 }
 
 TEST_CASE("notation internal FenFields strict splitter accepts 4 or 6 fields")
 {
   {
-    constexpr internal::FenFields fields =
-      internal::split_fen_fields_strict("8/8/8/8/8/8/8/8 w - -");
+    constexpr detail::FenFields fields = detail::split_fen_fields_strict("8/8/8/8/8/8/8/8 w - -");
 
     static_assert(fields.count == 4);
     static_assert(fields.valid_field_count());
@@ -120,8 +119,8 @@ TEST_CASE("notation internal FenFields strict splitter accepts 4 or 6 fields")
   }
 
   {
-    constexpr internal::FenFields fields =
-      internal::split_fen_fields_strict("8/8/8/8/8/8/8/8 b Kq e3 17 42");
+    constexpr detail::FenFields fields =
+      detail::split_fen_fields_strict("8/8/8/8/8/8/8/8 b Kq e3 17 42");
 
     static_assert(fields.count == 6);
     static_assert(fields.valid_field_count());
@@ -137,30 +136,29 @@ TEST_CASE("notation internal FenFields strict splitter accepts 4 or 6 fields")
 TEST_CASE("notation internal FenFields strict splitter rejects empty fields and wrong counts")
 {
   {
-    constexpr internal::FenFields fields = internal::split_fen_fields_strict("");
+    constexpr detail::FenFields fields = detail::split_fen_fields_strict("");
 
     static_assert(fields.count == 0);
     static_assert(!fields.valid_field_count());
   }
 
   {
-    constexpr internal::FenFields fields =
-      internal::split_fen_fields_strict("8/8/8/8/8/8/8/8  w - - 0 1");
+    constexpr detail::FenFields fields =
+      detail::split_fen_fields_strict("8/8/8/8/8/8/8/8  w - - 0 1");
 
     static_assert(!fields.valid_field_count());
   }
 
   {
-    constexpr internal::FenFields fields =
-      internal::split_fen_fields_strict("8/8/8/8/8/8/8/8 w - - 0");
+    constexpr detail::FenFields fields = detail::split_fen_fields_strict("8/8/8/8/8/8/8/8 w - - 0");
 
     static_assert(fields.count == 5);
     static_assert(!fields.valid_field_count());
   }
 
   {
-    constexpr internal::FenFields fields =
-      internal::split_fen_fields_strict("8/8/8/8/8/8/8/8 w - - 0 1 extra");
+    constexpr detail::FenFields fields =
+      detail::split_fen_fields_strict("8/8/8/8/8/8/8/8 w - - 0 1 extra");
 
     static_assert(!fields.valid_field_count());
   }
@@ -168,30 +166,30 @@ TEST_CASE("notation internal FenFields strict splitter rejects empty fields and 
 
 TEST_CASE("notation internal FEN piece helpers recognize legal FEN pieces")
 {
-  static_assert(internal::is_fen_piece_char('P'));
-  static_assert(internal::is_fen_piece_char('N'));
-  static_assert(internal::is_fen_piece_char('B'));
-  static_assert(internal::is_fen_piece_char('R'));
-  static_assert(internal::is_fen_piece_char('Q'));
-  static_assert(internal::is_fen_piece_char('K'));
+  static_assert(detail::is_fen_piece_char('P'));
+  static_assert(detail::is_fen_piece_char('N'));
+  static_assert(detail::is_fen_piece_char('B'));
+  static_assert(detail::is_fen_piece_char('R'));
+  static_assert(detail::is_fen_piece_char('Q'));
+  static_assert(detail::is_fen_piece_char('K'));
 
-  static_assert(internal::is_fen_piece_char('p'));
-  static_assert(internal::is_fen_piece_char('n'));
-  static_assert(internal::is_fen_piece_char('b'));
-  static_assert(internal::is_fen_piece_char('r'));
-  static_assert(internal::is_fen_piece_char('q'));
-  static_assert(internal::is_fen_piece_char('k'));
+  static_assert(detail::is_fen_piece_char('p'));
+  static_assert(detail::is_fen_piece_char('n'));
+  static_assert(detail::is_fen_piece_char('b'));
+  static_assert(detail::is_fen_piece_char('r'));
+  static_assert(detail::is_fen_piece_char('q'));
+  static_assert(detail::is_fen_piece_char('k'));
 
-  static_assert(!internal::is_fen_piece_char('x'));
-  static_assert(!internal::is_fen_piece_char('1'));
-  static_assert(!internal::is_fen_piece_char('/'));
+  static_assert(!detail::is_fen_piece_char('x'));
+  static_assert(!detail::is_fen_piece_char('1'));
+  static_assert(!detail::is_fen_piece_char('/'));
 
-  static_assert(internal::fen_piece_type('P') == PieceType::Pawn);
-  static_assert(internal::fen_piece_type('n') == PieceType::Knight);
-  static_assert(internal::fen_piece_type('B') == PieceType::Bishop);
-  static_assert(internal::fen_piece_type('r') == PieceType::Rook);
-  static_assert(internal::fen_piece_type('Q') == PieceType::Queen);
-  static_assert(internal::fen_piece_type('k') == PieceType::King);
+  static_assert(detail::fen_piece_type('P') == PieceType::Pawn);
+  static_assert(detail::fen_piece_type('n') == PieceType::Knight);
+  static_assert(detail::fen_piece_type('B') == PieceType::Bishop);
+  static_assert(detail::fen_piece_type('r') == PieceType::Rook);
+  static_assert(detail::fen_piece_type('Q') == PieceType::Queen);
+  static_assert(detail::fen_piece_type('k') == PieceType::King);
 }
 
 // =============================================================================

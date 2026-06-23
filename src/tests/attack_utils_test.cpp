@@ -10,10 +10,8 @@ inline constexpr AttackedFlags WHITE_SCALAR{
   .ATTACKING_COLOR = Color::White, .REMOVE_KING = false, .USE_QUAD_FILL = false};
 inline constexpr AttackedFlags BLACK_SCALAR{
   .ATTACKING_COLOR = Color::Black, .REMOVE_KING = false, .USE_QUAD_FILL = false};
-inline constexpr AttackedFlags WHITE_QUAD{
-  .ATTACKING_COLOR = Color::White, .REMOVE_KING = false, .USE_QUAD_FILL = true};
-inline constexpr AttackedFlags BLACK_QUAD{
-  .ATTACKING_COLOR = Color::Black, .REMOVE_KING = false, .USE_QUAD_FILL = true};
+inline constexpr AttackedFlags WHITE_QUAD{.ATTACKING_COLOR = Color::White, .REMOVE_KING = false, .USE_QUAD_FILL = true};
+inline constexpr AttackedFlags BLACK_QUAD{.ATTACKING_COLOR = Color::Black, .REMOVE_KING = false, .USE_QUAD_FILL = true};
 
 inline constexpr AttackedFlags WHITE_SCALAR_REMOVE_KING{
   .ATTACKING_COLOR = Color::White, .REMOVE_KING = true, .USE_QUAD_FILL = false};
@@ -26,10 +24,10 @@ inline constexpr AttackedFlags BLACK_QUAD_REMOVE_KING{
 
 void check_attacked_quad_matches_scalar(const Board& board)
 {
-  CHECK((attacked<WHITE_QUAD, SliderAlgorithm::Classic>(board) ==
-         attacked<WHITE_SCALAR, SliderAlgorithm::Classic>(board)));
-  CHECK((attacked<BLACK_QUAD, SliderAlgorithm::Classic>(board) ==
-         attacked<BLACK_SCALAR, SliderAlgorithm::Classic>(board)));
+  CHECK(
+    (attacked<WHITE_QUAD, SliderAlgorithm::Classic>(board) == attacked<WHITE_SCALAR, SliderAlgorithm::Classic>(board)));
+  CHECK(
+    (attacked<BLACK_QUAD, SliderAlgorithm::Classic>(board) == attacked<BLACK_SCALAR, SliderAlgorithm::Classic>(board)));
 
   CHECK((attacked<WHITE_QUAD_REMOVE_KING, SliderAlgorithm::Classic>(board) ==
          attacked<WHITE_SCALAR_REMOVE_KING, SliderAlgorithm::Classic>(board)));
@@ -39,13 +37,10 @@ void check_attacked_quad_matches_scalar(const Board& board)
 
 void check_attacked_pext_matches_classic(const Board& board)
 {
-  init_pext_tables();
-  REQUIRE(pext_tables_initialized());
-
-  CHECK((attacked<WHITE_SCALAR, SliderAlgorithm::PEXT>(board) ==
-         attacked<WHITE_SCALAR, SliderAlgorithm::Classic>(board)));
-  CHECK((attacked<BLACK_SCALAR, SliderAlgorithm::PEXT>(board) ==
-         attacked<BLACK_SCALAR, SliderAlgorithm::Classic>(board)));
+  CHECK(
+    (attacked<WHITE_SCALAR, SliderAlgorithm::PEXT>(board) == attacked<WHITE_SCALAR, SliderAlgorithm::Classic>(board)));
+  CHECK(
+    (attacked<BLACK_SCALAR, SliderAlgorithm::PEXT>(board) == attacked<BLACK_SCALAR, SliderAlgorithm::Classic>(board)));
 
   CHECK((attacked<WHITE_SCALAR_REMOVE_KING, SliderAlgorithm::PEXT>(board) ==
          attacked<WHITE_SCALAR_REMOVE_KING, SliderAlgorithm::Classic>(board)));
@@ -55,9 +50,6 @@ void check_attacked_pext_matches_classic(const Board& board)
 
 void check_attackers_pext_matches_classic(const Board& board)
 {
-  init_pext_tables();
-  REQUIRE(pext_tables_initialized());
-
   for (Square sq = 0; sq < 64; ++sq) {
     CAPTURE(sq);
 
