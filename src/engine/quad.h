@@ -14,32 +14,19 @@ using QuadBitboard = __m256i;
 static_assert(sizeof(Bitboard) == sizeof(std::uint64_t));
 static_assert(std::is_unsigned_v<Bitboard>);
 
-/* clang-format off */
 [[nodiscard]] KAIROS_FORCE_INLINE QuadBitboard pack(
-  const Bitboard b1, const Bitboard b2, const Bitboard b3, const Bitboard b4)
+  const Bitboard b1, const Bitboard b2, const Bitboard b3, const Bitboard b4) noexcept
 {
-  const std::uint64_t lanes[4] = { // NOLINT(modernize-avoid-c-arrays)
-    static_cast<std::uint64_t>(b1),
-    static_cast<std::uint64_t>(b2),
-    static_cast<std::uint64_t>(b3),
-    static_cast<std::uint64_t>(b4),
-  };
-
-  return _mm256_loadu_si256(reinterpret_cast<const __m256i*>(lanes));
+  return _mm256_set_epi64x(static_cast<std::int64_t>(b4),
+    static_cast<std::int64_t>(b3),
+    static_cast<std::int64_t>(b2),
+    static_cast<std::int64_t>(b1));
 }
 
-[[nodiscard]] KAIROS_FORCE_INLINE QuadBitboard pack(const Bitboard bb)
+[[nodiscard]] KAIROS_FORCE_INLINE QuadBitboard pack(const Bitboard bb) noexcept
 {
-  const std::uint64_t lanes[4] = { // NOLINT(modernize-avoid-c-arrays)
-    static_cast<std::uint64_t>(bb),
-    static_cast<std::uint64_t>(bb),
-    static_cast<std::uint64_t>(bb),
-    static_cast<std::uint64_t>(bb),
-  };
-
-  return _mm256_loadu_si256(reinterpret_cast<const __m256i*>(lanes));
+  return _mm256_set1_epi64x(static_cast<std::int64_t>(bb));
 }
-/* clang-format on */
 
 KAIROS_FORCE_INLINE void unpack(const QuadBitboard qbb, Bitboard* const bbs)
 {

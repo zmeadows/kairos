@@ -15,6 +15,7 @@ include("${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake")
 
 add_executable(kairos_tests
     attacks_base_test.cpp
+    attack_utils_test.cpp
     bitboard_test.cpp
     board_test.cpp
     game_test.cpp

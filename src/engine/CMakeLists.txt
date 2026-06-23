@@ -1,6 +1,7 @@
 add_library(kairos_engine STATIC
     attacks_base.h
     attacks_sliders.h
+    attack_utils.h
     bitboard.h
     board.cpp
     board.h
@@ -8,6 +9,7 @@ add_library(kairos_engine STATIC
     game.h
     maybe.h
     move.h
+    movegen.h
     notation.h
     notation.cpp
     pins.h
@@ -17,6 +19,7 @@ add_library(kairos_engine STATIC
     rays.h
     sliders_classic.h
     sliders_pext.h
+    quad.h
     zobrist.h
 )
 

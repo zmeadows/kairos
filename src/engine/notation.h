@@ -3,7 +3,6 @@
 #include "compiler.h"
 #include "game.h"
 #include "log.h"
-#include "move.h"
 
 #include <array>
 #include <cassert>
