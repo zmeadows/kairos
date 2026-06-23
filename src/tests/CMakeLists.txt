@@ -19,6 +19,7 @@ add_executable(kairos_tests
     board_test.cpp
     game_test.cpp
     main.cpp
+    maybe_test.cpp
     move_test.cpp
     notation_test.cpp
     pins_test.cpp
