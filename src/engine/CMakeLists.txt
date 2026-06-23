@@ -10,8 +10,11 @@ add_library(kairos_engine STATIC
     maybe.h
     move.h
     movegen.h
+    movegen_extra.h
     notation.h
     notation.cpp
+    perft.h
+    perft_extra.h
     pins.h
     positions.h
     prelude.h

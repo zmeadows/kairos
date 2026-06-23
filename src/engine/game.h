@@ -22,6 +22,8 @@ struct Game {
   bool operator==(const Game&) const = default;
 };
 
+static_assert(std::is_trivially_copyable_v<Game>);
+
 [[nodiscard]] constexpr KAIROS_FORCE_INLINE bool should_hash_ep_square(const Game& game) noexcept
 {
   if (!game.ep_square.has_value()) {
@@ -124,8 +126,7 @@ void KAIROS_FLATTEN_CALLS make_move_internal(Game& game, Move move)
       captured_sq  = to_sq;
     }
     else {
-      assert(game.ep_square.has_value() &&
-             "En Passant capture move attempted when Game has no ep_square.");
+      assert(game.ep_square.has_value() && "En Passant capture move attempted when Game has no ep_square.");
 
       if constexpr (MOVING_COLOR == Color::White) {
         captured_sq = (*game.ep_square) - 8;
