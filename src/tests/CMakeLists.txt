@@ -29,6 +29,7 @@ add_executable(kairos_tests
     rays_test.cpp
     sliders_classic_test.cpp
     sliders_pext_test.cpp
+    quad_test.cpp
     zobrist_test.cpp
 )
 
