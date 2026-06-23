@@ -90,6 +90,8 @@ void KAIROS_FLATTEN_CALLS make_move_internal(Game& game, Move move)
 
   const PieceType moved_ptype = moved_piece_type(move);
 
+  [[maybe_unused]] const bool old_ep_square_hashable = should_hash_ep_square(game);
+
   auto cancel_castling_rights = [&](CastlingRights to_remove) {
     if constexpr (UPDATE_HASH) {
       hash_update_castling_rights(game.hash, game.castling_rights);
@@ -166,7 +168,7 @@ void KAIROS_FLATTEN_CALLS make_move_internal(Game& game, Move move)
     case Pawn: {
       if (flag == DOUBLE_PAWN_PUSH_FLAG) {
         if constexpr (UPDATE_HASH) {
-          if (game.ep_square.has_value()) {
+          if (old_ep_square_hashable) {
             hash_update_ep_square(game.hash, *game.ep_square);
           }
         }
@@ -174,12 +176,8 @@ void KAIROS_FLATTEN_CALLS make_move_internal(Game& game, Move move)
         if constexpr (MOVING_COLOR == Color::White) {
           game.ep_square = to_sq - 8;
         }
-        else { // MOVING_COLOR == Color::Black
+        else {
           game.ep_square = to_sq + 8;
-        }
-
-        if constexpr (UPDATE_HASH) {
-          hash_update_ep_square(game.hash, *game.ep_square);
         }
       }
       else if (move_is_pawn_promotion(move)) [[unlikely]] {
@@ -298,8 +296,11 @@ void KAIROS_FLATTEN_CALLS make_move_internal(Game& game, Move move)
 
   if (game.ep_square.has_value() && flag != DOUBLE_PAWN_PUSH_FLAG) {
     if constexpr (UPDATE_HASH) {
-      hash_update_ep_square(game.hash, *game.ep_square);
+      if (old_ep_square_hashable) {
+        hash_update_ep_square(game.hash, *game.ep_square);
+      }
     }
+
     game.ep_square.clear();
   }
 
@@ -317,6 +318,10 @@ void KAIROS_FLATTEN_CALLS make_move_internal(Game& game, Move move)
   game.to_move = !game.to_move;
   if constexpr (UPDATE_HASH) {
     hash_update_color_to_move(game.hash);
+
+    if (flag == DOUBLE_PAWN_PUSH_FLAG && should_hash_ep_square(game)) {
+      hash_update_ep_square(game.hash, *game.ep_square);
+    }
   }
 }
 

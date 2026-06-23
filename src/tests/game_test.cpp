@@ -422,6 +422,25 @@ TEST_CASE("make_move double pawn push does not hash non-capturable en-passant sq
   check_hash_is_current(game);
 }
 
+TEST_CASE("make_move clears old hashable en-passant square even if moving pawn stops attacking it")
+{
+  Game game = make_empty_game(Color::White);
+
+  put_piece(game, PieceType::Pawn, Color::White, D5);
+  put_piece(game, PieceType::Pawn, Color::Black, E5);
+
+  game.ep_square = MaybeSquare{E6};
+  CHECK(should_hash_ep_square(game));
+
+  refresh_hash(game);
+
+  const Move move = create_move(D5, D6, QUIET_FLAG, PieceType::Pawn);
+  make_move<true>(game, move);
+
+  CHECK_FALSE(game.ep_square.has_value());
+  CHECK(game.hash == create_game_hash(game));
+}
+
 TEST_CASE("make_move clears old non-hashable en-passant square without corrupting hash")
 {
   Game game = make_empty_game(Color::White);
