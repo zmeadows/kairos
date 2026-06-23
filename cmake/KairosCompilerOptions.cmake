@@ -51,6 +51,7 @@ function(kairos_create_project_options)
         )
     else()
         target_compile_options(kairos_project_options INTERFACE
+            -mbmi2
             $<$<CONFIG:Release>:-O3>
             $<$<AND:$<BOOL:${KAIROS_ENABLE_NATIVE_ARCH}>,$<CONFIG:Release>>:-march=native>
         )
@@ -161,9 +162,9 @@ function(kairos_link_compile_commands)
     if(CMAKE_GENERATOR MATCHES "Ninja|Makefiles")
         add_custom_target(kairos_link_compile_commands ALL
             COMMAND "${CMAKE_COMMAND}"
-                "-DSOURCE_FILE=${CMAKE_BINARY_DIR}/compile_commands.json"
-                "-DDESTINATION_FILE=${PROJECT_SOURCE_DIR}/compile_commands.json"
-                -P "${PROJECT_SOURCE_DIR}/cmake/LinkCompileCommands.cmake"
+            "-DSOURCE_FILE=${CMAKE_BINARY_DIR}/compile_commands.json"
+            "-DDESTINATION_FILE=${PROJECT_SOURCE_DIR}/compile_commands.json"
+            -P "${PROJECT_SOURCE_DIR}/cmake/LinkCompileCommands.cmake"
             COMMENT "Linking compile_commands.json into the source root"
             VERBATIM
         )
