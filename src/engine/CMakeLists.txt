@@ -9,6 +9,7 @@ add_library(kairos_engine STATIC
     maybe.h
     move.h
     notation.h
+    notation.cpp
     pins.h
     positions.h
     prelude.h
