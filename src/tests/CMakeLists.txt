@@ -12,16 +12,16 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(doctest)
 
 add_executable(kairos_tests
-    attacks_base.tests.cpp
-    bitboard.tests.cpp
-    board.tests.cpp
-    game.tests.cpp
+    attacks_base_test.cpp
+    bitboard_test.cpp
+    board_test.cpp
+    game_test.cpp
     main.cpp
-    move.tests.cpp
-    notation.tests.cpp
-    prelude.tests.cpp
-    rays.tests.cpp
-    zobrist.tests.cpp
+    move_test.cpp
+    notation_test.cpp
+    prelude_test.cpp
+    rays_test.cpp
+    zobrist_test.cpp
 )
 
 target_link_libraries(kairos_tests
