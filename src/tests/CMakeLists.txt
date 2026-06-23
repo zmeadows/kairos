@@ -15,6 +15,7 @@ add_executable(kairos_tests
     attacks_base.tests.cpp
     bitboard.tests.cpp
     board.tests.cpp
+    game.tests.cpp
     main.cpp
     move.tests.cpp
     notation.tests.cpp
