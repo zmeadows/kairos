@@ -11,7 +11,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-option(KAIROS_BUILD_TESTS "Build Kairos test executable" ON)
+include(CTest)
+
 option(KAIROS_ENABLE_LTO "Enable LTO for release builds" ON)
 option(KAIROS_ENABLE_THIN_LTO "Use ThinLTO for Clang release builds" ON)
 option(KAIROS_ENABLE_NATIVE_ARCH "Build release binaries for the host CPU" ON)
@@ -36,14 +37,10 @@ kairos_configure_interprocedural_optimization()
 kairos_create_project_options()
 kairos_link_compile_commands()
 
-if(KAIROS_BUILD_TESTS)
-  enable_testing()
-endif()
-
 add_subdirectory(src/engine)
 add_subdirectory(src/cli)
 add_subdirectory(src/bench)
 
-if(KAIROS_BUILD_TESTS)
-  add_subdirectory(src/tests)
+if(BUILD_TESTING)
+    add_subdirectory(src/tests)
 endif()
