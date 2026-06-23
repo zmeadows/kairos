@@ -23,6 +23,7 @@ add_executable(kairos_tests
     move_test.cpp
     notation_test.cpp
     pins_test.cpp
+    positions_test.cpp
     prelude_test.cpp
     process_test.cpp
     rays_test.cpp
