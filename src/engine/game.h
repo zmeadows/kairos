@@ -300,7 +300,7 @@ void KAIROS_FLATTEN_CALLS make_move_internal(Game& game, Move move)
     if constexpr (UPDATE_HASH) {
       hash_update_ep_square(game.hash, *game.ep_square);
     }
-    game.ep_square = {};
+    game.ep_square.clear();
   }
 
   if (is_capture || moved_ptype == Pawn) {
