@@ -16,7 +16,7 @@ SortUsingDeclarations: false # Keep local `using ...` in author-chosen order
 # -----------------------------------------------------------------------------
 # 2) Line length & indentation
 # -----------------------------------------------------------------------------
-ColumnLimit: 100
+ColumnLimit: 120
 IndentWidth: 2
 ContinuationIndentWidth: 2
 TabWidth: 2
