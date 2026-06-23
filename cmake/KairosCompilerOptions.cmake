@@ -51,7 +51,7 @@ function(kairos_create_project_options)
         )
     else()
         target_compile_options(kairos_project_options INTERFACE
-            -mbmi2
+            -mbmi2 -mavx2
             $<$<CONFIG:Release>:-O3>
             $<$<AND:$<BOOL:${KAIROS_ENABLE_NATIVE_ARCH}>,$<CONFIG:Release>>:-march=native>
         )
