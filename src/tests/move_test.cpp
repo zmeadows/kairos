@@ -129,9 +129,9 @@ TEST_CASE("is_valid_move_flag accepts only four-bit flags")
     CHECK(is_valid_move_flag(flag));
   }
 
-  DOCTEST_CHECK_FALSE(is_valid_move_flag(16));
-  DOCTEST_CHECK_FALSE(is_valid_move_flag(17));
-  DOCTEST_CHECK_FALSE(is_valid_move_flag(255));
+  CHECK_FALSE(is_valid_move_flag(16));
+  CHECK_FALSE(is_valid_move_flag(17));
+  CHECK_FALSE(is_valid_move_flag(255));
 }
 
 TEST_CASE("is_valid_piece_type accepts only defined piece types")
@@ -143,24 +143,24 @@ TEST_CASE("is_valid_piece_type accepts only defined piece types")
   CHECK(is_valid_piece_type(PieceType::Queen));
   CHECK(is_valid_piece_type(PieceType::King));
 
-  DOCTEST_CHECK_FALSE(is_valid_piece_type(static_cast<PieceType>(6)));
-  DOCTEST_CHECK_FALSE(is_valid_piece_type(static_cast<PieceType>(7)));
+  CHECK_FALSE(is_valid_piece_type(static_cast<PieceType>(6)));
+  CHECK_FALSE(is_valid_piece_type(static_cast<PieceType>(7)));
 }
 
 TEST_CASE("flag_is_capture identifies capture flags")
 {
-  DOCTEST_CHECK_FALSE(flag_is_capture(QUIET_FLAG));
-  DOCTEST_CHECK_FALSE(flag_is_capture(DOUBLE_PAWN_PUSH_FLAG));
-  DOCTEST_CHECK_FALSE(flag_is_capture(KING_CASTLE_FLAG));
-  DOCTEST_CHECK_FALSE(flag_is_capture(QUEEN_CASTLE_FLAG));
+  CHECK_FALSE(flag_is_capture(QUIET_FLAG));
+  CHECK_FALSE(flag_is_capture(DOUBLE_PAWN_PUSH_FLAG));
+  CHECK_FALSE(flag_is_capture(KING_CASTLE_FLAG));
+  CHECK_FALSE(flag_is_capture(QUEEN_CASTLE_FLAG));
 
   CHECK(flag_is_capture(CAPTURE_FLAG));
   CHECK(flag_is_capture(EP_CAPTURE_FLAG));
 
-  DOCTEST_CHECK_FALSE(flag_is_capture(KNIGHT_PROMO_FLAG));
-  DOCTEST_CHECK_FALSE(flag_is_capture(BISHOP_PROMO_FLAG));
-  DOCTEST_CHECK_FALSE(flag_is_capture(ROOK_PROMO_FLAG));
-  DOCTEST_CHECK_FALSE(flag_is_capture(QUEEN_PROMO_FLAG));
+  CHECK_FALSE(flag_is_capture(KNIGHT_PROMO_FLAG));
+  CHECK_FALSE(flag_is_capture(BISHOP_PROMO_FLAG));
+  CHECK_FALSE(flag_is_capture(ROOK_PROMO_FLAG));
+  CHECK_FALSE(flag_is_capture(QUEEN_PROMO_FLAG));
 
   CHECK(flag_is_capture(KNIGHT_PROMO_CAPTURE_FLAG));
   CHECK(flag_is_capture(BISHOP_PROMO_CAPTURE_FLAG));
@@ -170,12 +170,12 @@ TEST_CASE("flag_is_capture identifies capture flags")
 
 TEST_CASE("flag_is_pawn_promotion identifies promotion flags")
 {
-  DOCTEST_CHECK_FALSE(flag_is_pawn_promotion(QUIET_FLAG));
-  DOCTEST_CHECK_FALSE(flag_is_pawn_promotion(DOUBLE_PAWN_PUSH_FLAG));
-  DOCTEST_CHECK_FALSE(flag_is_pawn_promotion(KING_CASTLE_FLAG));
-  DOCTEST_CHECK_FALSE(flag_is_pawn_promotion(QUEEN_CASTLE_FLAG));
-  DOCTEST_CHECK_FALSE(flag_is_pawn_promotion(CAPTURE_FLAG));
-  DOCTEST_CHECK_FALSE(flag_is_pawn_promotion(EP_CAPTURE_FLAG));
+  CHECK_FALSE(flag_is_pawn_promotion(QUIET_FLAG));
+  CHECK_FALSE(flag_is_pawn_promotion(DOUBLE_PAWN_PUSH_FLAG));
+  CHECK_FALSE(flag_is_pawn_promotion(KING_CASTLE_FLAG));
+  CHECK_FALSE(flag_is_pawn_promotion(QUEEN_CASTLE_FLAG));
+  CHECK_FALSE(flag_is_pawn_promotion(CAPTURE_FLAG));
+  CHECK_FALSE(flag_is_pawn_promotion(EP_CAPTURE_FLAG));
 
   CHECK(flag_is_pawn_promotion(KNIGHT_PROMO_FLAG));
   CHECK(flag_is_pawn_promotion(BISHOP_PROMO_FLAG));
@@ -197,8 +197,8 @@ TEST_CASE("create_move encodes quiet moves")
   CHECK(move_flag(move) == QUIET_FLAG);
   CHECK(moved_piece_type(move) == PieceType::Pawn);
 
-  DOCTEST_CHECK_FALSE(move_is_capture(move));
-  DOCTEST_CHECK_FALSE(move_is_pawn_promotion(move));
+  CHECK_FALSE(move_is_capture(move));
+  CHECK_FALSE(move_is_pawn_promotion(move));
 
   const Move expected = (static_cast<U32>(PieceType::Pawn) << MOVE_MOVED_PTYPE_SHIFT) |
                         (QUIET_FLAG << MOVE_FLAG_SHIFT) |
@@ -216,8 +216,8 @@ TEST_CASE("create_move encodes special non-capture moves")
   CHECK(move_to_square(double_push) == E4);
   CHECK(move_flag(double_push) == DOUBLE_PAWN_PUSH_FLAG);
   CHECK(moved_piece_type(double_push) == PieceType::Pawn);
-  DOCTEST_CHECK_FALSE(move_is_capture(double_push));
-  DOCTEST_CHECK_FALSE(move_is_pawn_promotion(double_push));
+  CHECK_FALSE(move_is_capture(double_push));
+  CHECK_FALSE(move_is_pawn_promotion(double_push));
 
   const Move king_castle = create_move(E1, G1, KING_CASTLE_FLAG, PieceType::King);
 
@@ -225,7 +225,7 @@ TEST_CASE("create_move encodes special non-capture moves")
   CHECK(move_to_square(king_castle) == G1);
   CHECK(move_flag(king_castle) == KING_CASTLE_FLAG);
   CHECK(moved_piece_type(king_castle) == PieceType::King);
-  DOCTEST_CHECK_FALSE(move_is_capture(king_castle));
+  CHECK_FALSE(move_is_capture(king_castle));
 
   const Move queen_castle = create_move(E8, C8, QUEEN_CASTLE_FLAG, PieceType::King);
 
@@ -233,7 +233,7 @@ TEST_CASE("create_move encodes special non-capture moves")
   CHECK(move_to_square(queen_castle) == C8);
   CHECK(move_flag(queen_castle) == QUEEN_CASTLE_FLAG);
   CHECK(moved_piece_type(queen_castle) == PieceType::King);
-  DOCTEST_CHECK_FALSE(move_is_capture(queen_castle));
+  CHECK_FALSE(move_is_capture(queen_castle));
 }
 
 TEST_CASE("create_move encodes non-capture promotions")
@@ -257,7 +257,7 @@ TEST_CASE("create_move encodes non-capture promotions")
     CHECK(move_to_square(moves[i]) == E8);
     CHECK(move_flag(moves[i]) == flags[i]);
     CHECK(moved_piece_type(moves[i]) == PieceType::Pawn);
-    DOCTEST_CHECK_FALSE(move_is_capture(moves[i]));
+    CHECK_FALSE(move_is_capture(moves[i]));
     CHECK(move_is_pawn_promotion(moves[i]));
   }
 }
@@ -273,7 +273,7 @@ TEST_CASE("create_capture_move encodes ordinary captures")
   CHECK(captured_piece_type(move) == PieceType::Knight);
 
   CHECK(move_is_capture(move));
-  DOCTEST_CHECK_FALSE(move_is_pawn_promotion(move));
+  CHECK_FALSE(move_is_pawn_promotion(move));
 
   const Move expected = (static_cast<U32>(PieceType::Knight) << MOVE_CAPTURED_PTYPE_SHIFT) |
                         (static_cast<U32>(PieceType::Pawn) << MOVE_MOVED_PTYPE_SHIFT) |
@@ -295,7 +295,7 @@ TEST_CASE("create_capture_move encodes en passant captures")
   CHECK(captured_piece_type(move) == PieceType::Pawn);
 
   CHECK(move_is_capture(move));
-  DOCTEST_CHECK_FALSE(move_is_pawn_promotion(move));
+  CHECK_FALSE(move_is_pawn_promotion(move));
 }
 
 TEST_CASE("create_capture_move encodes promotion captures")
@@ -376,7 +376,7 @@ TEST_CASE("MoveBuffer appends and indexes moves")
   buffer.append(second);
   buffer.append(third);
 
-  DOCTEST_CHECK_FALSE(buffer.empty());
+  CHECK_FALSE(buffer.empty());
   CHECK(buffer.length() == 3);
 
   CHECK(buffer[0] == first);

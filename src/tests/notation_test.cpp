@@ -41,7 +41,7 @@ static_assert(COMPTIME_STARTING_POSITION.castling_rights ==
 
 void check_invalid_fen(std::string_view fen)
 {
-  DOCTEST_CHECK_FALSE(game_from_fen(fen).has_value());
+  CHECK_FALSE(game_from_fen(fen).has_value());
 }
 
 void check_piece(const Game& game, Square sq, Color color, PieceType type)
@@ -99,10 +99,10 @@ TEST_CASE("notation internal parse_uint parses unsigned decimal values")
   CHECK(internal::parse_uint("255", value8));
   CHECK(static_cast<int>(value8) == 255);
 
-  DOCTEST_CHECK_FALSE(internal::parse_uint("", value32));
-  DOCTEST_CHECK_FALSE(internal::parse_uint("12x", value32));
-  DOCTEST_CHECK_FALSE(internal::parse_uint("-1", value32));
-  DOCTEST_CHECK_FALSE(internal::parse_uint("256", value8));
+  CHECK_FALSE(internal::parse_uint("", value32));
+  CHECK_FALSE(internal::parse_uint("12x", value32));
+  CHECK_FALSE(internal::parse_uint("-1", value32));
+  CHECK_FALSE(internal::parse_uint("256", value8));
 }
 
 TEST_CASE("notation internal FenFields strict splitter accepts 4 or 6 fields")
@@ -262,7 +262,7 @@ TEST_CASE("game_from_fen parses the starting position")
   CHECK(game.to_move == Color::White);
   CHECK(game.castling_rights == (CASTLE_RIGHTS_WHITE_KINGSIDE | CASTLE_RIGHTS_WHITE_QUEENSIDE |
                                   CASTLE_RIGHTS_BLACK_KINGSIDE | CASTLE_RIGHTS_BLACK_QUEENSIDE));
-  DOCTEST_CHECK_FALSE(game.ep_square.has_value());
+  CHECK_FALSE(game.ep_square.has_value());
   CHECK(game.halfmove_clock == 0);
   CHECK(game.fullmoves == 1);
   CHECK(game.hash == create_game_hash(game));
@@ -301,7 +301,7 @@ TEST_CASE("game_from_fen parses an empty board")
   CHECK(board_is_valid(game.board));
   CHECK(game.to_move == Color::White);
   CHECK(game.castling_rights == 0);
-  DOCTEST_CHECK_FALSE(game.ep_square.has_value());
+  CHECK_FALSE(game.ep_square.has_value());
   CHECK(game.halfmove_clock == 0);
   CHECK(game.fullmoves == 1);
 
@@ -315,7 +315,7 @@ TEST_CASE("game_from_fen accepts four-field FEN and defaults move counters")
 
   CHECK(game.to_move == Color::Black);
   CHECK(game.castling_rights == 0);
-  DOCTEST_CHECK_FALSE(game.ep_square.has_value());
+  CHECK_FALSE(game.ep_square.has_value());
   CHECK(game.halfmove_clock == 0);
   CHECK(game.fullmoves == 1);
 
@@ -359,8 +359,8 @@ TEST_CASE("game_from_fen parses en-passant target squares using side-to-move ran
     CHECK(*game.ep_square == E3);
   }
 
-  DOCTEST_CHECK_FALSE(game_from_fen("8/8/8/8/8/8/8/8 w - e3 0 1").has_value());
-  DOCTEST_CHECK_FALSE(game_from_fen("8/8/8/8/8/8/8/8 b - e6 0 1").has_value());
+  CHECK_FALSE(game_from_fen("8/8/8/8/8/8/8/8 w - e3 0 1").has_value());
+  CHECK_FALSE(game_from_fen("8/8/8/8/8/8/8/8 b - e6 0 1").has_value());
 }
 
 TEST_CASE("game_from_fen parses complex legal-looking placement")
@@ -371,7 +371,7 @@ TEST_CASE("game_from_fen parses complex legal-looking placement")
   CHECK(game.to_move == Color::White);
   CHECK(game.castling_rights == (CASTLE_RIGHTS_WHITE_KINGSIDE | CASTLE_RIGHTS_WHITE_QUEENSIDE |
                                   CASTLE_RIGHTS_BLACK_KINGSIDE | CASTLE_RIGHTS_BLACK_QUEENSIDE));
-  DOCTEST_CHECK_FALSE(game.ep_square.has_value());
+  CHECK_FALSE(game.ep_square.has_value());
   CHECK(game.halfmove_clock == 4);
   CHECK(game.fullmoves == 10);
 

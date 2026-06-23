@@ -119,14 +119,14 @@ TEST_CASE("basic bitboard mutation helpers return expected masks")
   bb = set_bit(bb, E4);
   CHECK(bb == square_bitrep(E4));
   CHECK(check_bit(bb, E4));
-  DOCTEST_CHECK_FALSE(check_bit(bb, D4));
+  CHECK_FALSE(check_bit(bb, D4));
 
   bb = set_bit(bb, D4);
   CHECK(bb == (square_bitrep(E4) | square_bitrep(D4)));
 
   bb = clear_bit(bb, E4);
   CHECK(bb == square_bitrep(D4));
-  DOCTEST_CHECK_FALSE(check_bit(bb, E4));
+  CHECK_FALSE(check_bit(bb, E4));
   CHECK(check_bit(bb, D4));
 
   bb = toggle_bit(bb, D4);

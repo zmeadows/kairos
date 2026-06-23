@@ -76,15 +76,15 @@ TEST_CASE("prelude exposes engine identity and version")
 
 TEST_CASE("square validity covers only 0 through 63")
 {
-  DOCTEST_CHECK_FALSE(is_valid_square(-2));
-  DOCTEST_CHECK_FALSE(is_valid_square(-1));
+  CHECK_FALSE(is_valid_square(-2));
+  CHECK_FALSE(is_valid_square(-1));
 
   for (Square sq = 0; sq < 64; ++sq) {
     CHECK(is_valid_square(sq));
   }
 
-  DOCTEST_CHECK_FALSE(is_valid_square(64));
-  DOCTEST_CHECK_FALSE(is_valid_square(65));
+  CHECK_FALSE(is_valid_square(64));
+  CHECK_FALSE(is_valid_square(65));
 }
 
 TEST_CASE("rank_of returns one-based rank")
@@ -284,12 +284,12 @@ TEST_CASE("piece types are ordered and slider classification is correct")
   CHECK(PIECE_TYPES[4] == PieceType::Queen);
   CHECK(PIECE_TYPES[5] == PieceType::King);
 
-  DOCTEST_CHECK_FALSE(is_slider(PieceType::Pawn));
-  DOCTEST_CHECK_FALSE(is_slider(PieceType::Knight));
+  CHECK_FALSE(is_slider(PieceType::Pawn));
+  CHECK_FALSE(is_slider(PieceType::Knight));
   CHECK(is_slider(PieceType::Bishop));
   CHECK(is_slider(PieceType::Rook));
   CHECK(is_slider(PieceType::Queen));
-  DOCTEST_CHECK_FALSE(is_slider(PieceType::King));
+  CHECK_FALSE(is_slider(PieceType::King));
 }
 
 TEST_CASE("piece is aggregate comparable by fields")

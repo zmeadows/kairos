@@ -80,16 +80,16 @@ TEST_CASE("edge squares have empty rays in blocked-off directions")
 TEST_CASE("is_positive_direction matches square-index monotonicity")
 {
   CHECK(is_positive_direction(Direction::North));
-  DOCTEST_CHECK_FALSE(is_positive_direction(Direction::South));
+  CHECK_FALSE(is_positive_direction(Direction::South));
 
-  DOCTEST_CHECK_FALSE(is_positive_direction(Direction::East));
+  CHECK_FALSE(is_positive_direction(Direction::East));
   CHECK(is_positive_direction(Direction::West));
 
   CHECK(is_positive_direction(Direction::NorthEast));
   CHECK(is_positive_direction(Direction::NorthWest));
 
-  DOCTEST_CHECK_FALSE(is_positive_direction(Direction::SouthEast));
-  DOCTEST_CHECK_FALSE(is_positive_direction(Direction::SouthWest));
+  CHECK_FALSE(is_positive_direction(Direction::SouthEast));
+  CHECK_FALSE(is_positive_direction(Direction::SouthWest));
 }
 
 TEST_CASE("get_ray_attacks returns full ray when there are no blockers")

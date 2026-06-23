@@ -24,7 +24,7 @@ void check_piece_at(const Game& game, Square sq, Color color, PieceType piece_ty
 
 void check_empty_at(const Game& game, Square sq)
 {
-  DOCTEST_CHECK_FALSE(get_piece_at(game.board, sq).has_value());
+  CHECK_FALSE(get_piece_at(game.board, sq).has_value());
 }
 
 Game make_empty_game(Color to_move = Color::White) noexcept
@@ -76,7 +76,7 @@ TEST_CASE("Game default construction creates empty white-to-move state")
   CHECK(get_occupied(game.board, Color::Black) == BITBOARD_EMPTY);
 
   CHECK(game.hash == 0);
-  DOCTEST_CHECK_FALSE(game.ep_square.has_value());
+  CHECK_FALSE(game.ep_square.has_value());
   CHECK(game.to_move == Color::White);
   CHECK(game.fullmoves == 0);
   CHECK(game.halfmove_clock == 0);
@@ -91,13 +91,13 @@ TEST_CASE("Game defaulted equality compares full game state")
   CHECK(lhs == rhs);
 
   put_piece(rhs, PieceType::Knight, Color::White, G1);
-  DOCTEST_CHECK_FALSE(lhs == rhs);
+  CHECK_FALSE(lhs == rhs);
 
   put_piece(lhs, PieceType::Knight, Color::White, G1);
   CHECK(lhs == rhs);
 
   rhs.to_move = Color::Black;
-  DOCTEST_CHECK_FALSE(lhs == rhs);
+  CHECK_FALSE(lhs == rhs);
 }
 
 // =============================================================================
@@ -108,10 +108,10 @@ TEST_CASE("should_hash_ep_square is false when there is no en-passant square")
 {
   Game game = make_empty_game(Color::White);
 
-  DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
+  CHECK_FALSE(should_hash_ep_square(game));
 
   game.to_move = Color::Black;
-  DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
+  CHECK_FALSE(should_hash_ep_square(game));
 }
 
 TEST_CASE("should_hash_ep_square detects white pawns that can capture en passant")
@@ -120,7 +120,7 @@ TEST_CASE("should_hash_ep_square detects white pawns that can capture en passant
     Game game      = make_empty_game(Color::White);
     game.ep_square = MaybeSquare{E6};
 
-    DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
+    CHECK_FALSE(should_hash_ep_square(game));
 
     put_piece(game, PieceType::Pawn, Color::White, D5);
     CHECK(should_hash_ep_square(game));
@@ -151,7 +151,7 @@ TEST_CASE("should_hash_ep_square ignores wrong-color pawns")
   put_piece(game, PieceType::Pawn, Color::Black, D5);
   put_piece(game, PieceType::Pawn, Color::Black, F5);
 
-  DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
+  CHECK_FALSE(should_hash_ep_square(game));
 }
 
 TEST_CASE("should_hash_ep_square detects black pawns that can capture en passant")
@@ -160,7 +160,7 @@ TEST_CASE("should_hash_ep_square detects black pawns that can capture en passant
     Game game      = make_empty_game(Color::Black);
     game.ep_square = MaybeSquare{E3};
 
-    DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
+    CHECK_FALSE(should_hash_ep_square(game));
 
     put_piece(game, PieceType::Pawn, Color::Black, D4);
     CHECK(should_hash_ep_square(game));
@@ -281,7 +281,7 @@ TEST_CASE("create_game_hash hashes en-passant only when capture is available")
   Game with_attacker = no_attacker;
   put_piece(with_attacker, PieceType::Pawn, Color::Black, D4);
 
-  DOCTEST_CHECK_FALSE(should_hash_ep_square(no_attacker));
+  CHECK_FALSE(should_hash_ep_square(no_attacker));
   CHECK(should_hash_ep_square(with_attacker));
 
   CHECK(create_game_hash(no_attacker) != create_game_hash(with_attacker));
@@ -291,16 +291,15 @@ TEST_CASE("create_game_hash hashes en-passant only when capture is available")
 
   CHECK(create_game_hash(no_attacker) == create_game_hash(Game{no_attacker}));
   CHECK(create_game_hash(with_attacker) ==
-                (create_game_hash(same_piece_no_ep) ^
-                  EN_PASSANT_KEYS[static_cast<std::size_t>(file_of(E3) - 1)]));
+        (create_game_hash(same_piece_no_ep) ^
+          EN_PASSANT_KEYS[static_cast<std::size_t>(file_of(E3) - 1)]));
 }
 
 // =============================================================================
 // make_move without incremental hash
 // =============================================================================
 
-TEST_CASE(
-  "make_move without hash updates moves a quiet piece and leaves stored hash untouched")
+TEST_CASE("make_move without hash updates moves a quiet piece and leaves stored hash untouched")
 {
   Game game = make_empty_game(Color::White);
   put_piece(game, PieceType::Knight, Color::White, G1);
@@ -316,7 +315,7 @@ TEST_CASE(
   CHECK(game.to_move == Color::Black);
   CHECK(game.fullmoves == 1);
   CHECK(game.halfmove_clock == 1);
-  DOCTEST_CHECK_FALSE(game.ep_square.has_value());
+  CHECK_FALSE(game.ep_square.has_value());
 
   CHECK(game.hash == 0xA5A5A5A5A5A5A5A5ULL);
 }
@@ -418,7 +417,7 @@ TEST_CASE("make_move double pawn push does not hash non-capturable en-passant sq
 
   REQUIRE(game.ep_square.has_value());
   CHECK(*game.ep_square == E3);
-  DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
+  CHECK_FALSE(should_hash_ep_square(game));
 
   check_hash_is_current(game);
 }
@@ -429,17 +428,17 @@ TEST_CASE("make_move clears old non-hashable en-passant square without corruptin
   put_piece(game, PieceType::Knight, Color::White, G1);
 
   game.ep_square = MaybeSquare{E6};
-  DOCTEST_CHECK_FALSE(should_hash_ep_square(game));
+  CHECK_FALSE(should_hash_ep_square(game));
 
   refresh_hash(game);
 
   const Move move = create_move(G1, F3, QUIET_FLAG, PieceType::Knight);
   make_move<true>(game, move);
 
-  DOCTEST_CHECK_FALSE(game.ep_square.has_value());
+  CHECK_FALSE(game.ep_square.has_value());
   check_piece_at(game, F3, Color::White, PieceType::Knight);
 
-  check_hash_is_current(game);
+  CHECK(game.hash == create_game_hash(game));
 }
 
 TEST_CASE("make_move handles en-passant capture")
@@ -463,7 +462,7 @@ TEST_CASE("make_move handles en-passant capture")
   check_empty_at(game, E5);
   check_piece_at(game, E6, Color::White, PieceType::Pawn);
 
-  DOCTEST_CHECK_FALSE(game.ep_square.has_value());
+  CHECK_FALSE(game.ep_square.has_value());
   CHECK(game.to_move == Color::Black);
   CHECK(game.fullmoves == 1);
   CHECK(game.halfmove_clock == 0);

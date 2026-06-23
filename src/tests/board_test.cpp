@@ -172,7 +172,7 @@ TEST_CASE("board_is_valid rejects stale white occupancy")
 
   get_occupied_mut(board, Color::White) &= ~square_bitrep(D1);
 
-  DOCTEST_CHECK_FALSE(board_is_valid(board));
+  CHECK_FALSE(board_is_valid(board));
 }
 
 TEST_CASE("board_is_valid rejects stale black occupancy")
@@ -182,7 +182,7 @@ TEST_CASE("board_is_valid rejects stale black occupancy")
 
   get_occupied_mut(board, Color::Black) |= square_bitrep(A8);
 
-  DOCTEST_CHECK_FALSE(board_is_valid(board));
+  CHECK_FALSE(board_is_valid(board));
 }
 
 TEST_CASE("board_is_valid rejects overlapping white and black occupancy")
@@ -192,7 +192,7 @@ TEST_CASE("board_is_valid rejects overlapping white and black occupancy")
 
   get_occupied_mut(board, Color::Black) |= square_bitrep(E1);
 
-  DOCTEST_CHECK_FALSE(board_is_valid(board));
+  CHECK_FALSE(board_is_valid(board));
 }
 
 TEST_CASE("square occupancy queries reflect combined occupancy")
@@ -206,14 +206,14 @@ TEST_CASE("square occupancy queries reflect combined occupancy")
   CHECK(has_piece_at(board, F6));
   CHECK(has_piece_at(board, H7));
 
-  DOCTEST_CHECK_FALSE(is_empty_at(board, E1));
-  DOCTEST_CHECK_FALSE(is_empty_at(board, F6));
+  CHECK_FALSE(is_empty_at(board, E1));
+  CHECK_FALSE(is_empty_at(board, F6));
 
   CHECK(is_empty_at(board, H1));
   CHECK(is_empty_at(board, A8));
 
-  DOCTEST_CHECK_FALSE(has_piece_at(board, H1));
-  DOCTEST_CHECK_FALSE(has_piece_at(board, A8));
+  CHECK_FALSE(has_piece_at(board, H1));
+  CHECK_FALSE(has_piece_at(board, A8));
 }
 
 TEST_CASE("get_piece_at returns empty for empty squares")
@@ -223,7 +223,7 @@ TEST_CASE("get_piece_at returns empty for empty squares")
 
   const std::optional<Piece> piece = get_piece_at(board, H1);
 
-  DOCTEST_CHECK_FALSE(piece.has_value());
+  CHECK_FALSE(piece.has_value());
 }
 
 TEST_CASE("get_piece_at returns white pieces")
