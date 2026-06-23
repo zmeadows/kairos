@@ -24,6 +24,7 @@ add_executable(kairos_tests
     notation_test.cpp
     pins_test.cpp
     prelude_test.cpp
+    process_test.cpp
     rays_test.cpp
     sliders_classic_test.cpp
     zobrist_test.cpp
