@@ -11,6 +11,8 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(doctest)
 
+include("${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake")
+
 add_executable(kairos_tests
     attacks_base_test.cpp
     bitboard_test.cpp
@@ -26,10 +28,13 @@ add_executable(kairos_tests
 
 target_link_libraries(kairos_tests
     PRIVATE
-        kairos::engine
-        kairos::project_options
-        kairos::project_warnings
-        doctest::doctest
+    kairos::engine
+    kairos::project_options
+    kairos::project_warnings
+    doctest::doctest
 )
 
-add_test(NAME kairos_tests COMMAND kairos_tests)
+doctest_discover_tests(kairos_tests
+    PROPERTIES
+    LABELS unit
+)
