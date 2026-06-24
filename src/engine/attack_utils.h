@@ -12,8 +12,7 @@ namespace kairos::engine {
 
 // qsliders lanes are {rook_or_queen, rook_or_queen, bishop_or_queen, bishop_or_queen}.
 // The lanes fill in the +1, +8, +7, and +9 shift directions respectively.
-[[nodiscard]] KAIROS_FORCE_INLINE QuadBitboard quadfill_sliders1(
-  QuadBitboard qsliders, Bitboard empty) noexcept
+[[nodiscard]] KAIROS_FORCE_INLINE QuadBitboard quadfill_sliders1(QuadBitboard qsliders, Bitboard empty) noexcept
 {
   const QuadBitboard qmask  = pack(NOT_H_FILE, BITBOARD_FULL, NOT_A_FILE, NOT_H_FILE);
   const QuadBitboard qshift = pack(1, 8, 7, 9);
@@ -43,8 +42,7 @@ namespace kairos::engine {
 
 // qsliders lanes are {rook_or_queen, rook_or_queen, bishop_or_queen, bishop_or_queen}.
 // The lanes fill in the -1, -8, -7, and -9 shift directions respectively.
-[[nodiscard]] KAIROS_FORCE_INLINE QuadBitboard quadfill_sliders2(
-  QuadBitboard qsliders, Bitboard empty) noexcept
+[[nodiscard]] KAIROS_FORCE_INLINE QuadBitboard quadfill_sliders2(QuadBitboard qsliders, Bitboard empty) noexcept
 {
   const QuadBitboard qmask  = pack(NOT_A_FILE, BITBOARD_FULL, NOT_H_FILE, NOT_A_FILE);
   const QuadBitboard qshift = pack(1, 8, 7, 9);
@@ -104,11 +102,9 @@ template <AttackedFlags FLAGS = AttackedFlags{}, SliderAlgorithm SA = DEFAULT_SA
     attacked_squares |= bitboard_shifted(attacking_pawns, Direction::SouthEast);
   }
 
-  serialize(get_pieces(board, Knight, ATTACKING_COLOR),
-    [&](Square sq) { attacked_squares |= knight_attacks(sq); });
+  serialize(get_pieces(board, Knight, ATTACKING_COLOR), [&](Square sq) { attacked_squares |= knight_attacks(sq); });
 
-  serialize(get_pieces(board, King, ATTACKING_COLOR),
-    [&](Square sq) { attacked_squares |= king_attacks(sq); });
+  serialize(get_pieces(board, King, ATTACKING_COLOR), [&](Square sq) { attacked_squares |= king_attacks(sq); });
 
   if constexpr (FLAGS.USE_QUAD_FILL) {
     const Bitboard empty = bitboard_flipped(all_pieces);
@@ -117,16 +113,12 @@ template <AttackedFlags FLAGS = AttackedFlags{}, SliderAlgorithm SA = DEFAULT_SA
     const Bitboard rooks_or_queens   = queens | get_pieces(board, Rook, ATTACKING_COLOR);
     const Bitboard bishops_or_queens = queens | get_pieces(board, Bishop, ATTACKING_COLOR);
 
-    // TODO[@zmeadows][P2]: benchmark this branch
-    // if ((rooks_or_queens | bishops_or_queens) != BITBOARD_EMPTY) {
-    const QuadBitboard sliders =
-      pack(rooks_or_queens, rooks_or_queens, bishops_or_queens, bishops_or_queens);
+    const QuadBitboard sliders = pack(rooks_or_queens, rooks_or_queens, bishops_or_queens, bishops_or_queens);
 
     QuadBitboard sliding_attacks = quadfill_sliders1(sliders, empty);
     or_eq_qbb(sliding_attacks, quadfill_sliders2(sliders, empty));
 
     attacked_squares |= reduce_or_qbb(sliding_attacks);
-    // }
   }
   else {
     serialize(get_pieces(board, Bishop, ATTACKING_COLOR),
@@ -143,8 +135,7 @@ template <AttackedFlags FLAGS = AttackedFlags{}, SliderAlgorithm SA = DEFAULT_SA
 }
 
 template <SliderAlgorithm SA = DEFAULT_SA>
-[[nodiscard]] KAIROS_FLATTEN_CALLS Bitboard attackers(
-  const Board& board, Color color, Square sq) noexcept
+[[nodiscard]] KAIROS_FLATTEN_CALLS Bitboard attackers(const Board& board, Color color, Square sq) noexcept
 {
   using enum PieceType;
 

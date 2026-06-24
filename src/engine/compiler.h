@@ -11,6 +11,8 @@
 #  define KAIROS_NOINLINE
 #endif
 
+/*
+
 #if defined(_MSC_VER)
 #  if defined(__has_cpp_attribute)
 #    if __has_cpp_attribute(msvc::forceinline_calls)
@@ -39,3 +41,7 @@
 #else
 #  define KAIROS_FLATTEN_CALLS
 #endif
+
+*/
+
+#define KAIROS_FLATTEN_CALLS

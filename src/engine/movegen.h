@@ -45,7 +45,7 @@ namespace detail {
 } // namespace detail
 
 template <Color FRIENDLY_COLOR, MoveGenFlags FLAGS = MoveGenFlags{}, typename MoveCallback>
-KAIROS_FLATTEN_CALLS void generate_moves_internal(const Game& game, MoveCallback&& callback)
+void generate_moves_internal(const Game& game, MoveCallback&& callback)
 {
   using enum PieceType;
 
@@ -85,7 +85,6 @@ KAIROS_FLATTEN_CALLS void generate_moves_internal(const Game& game, MoveCallback
     });
   };
 
-  // TODO[@zmeadows][P0]: test USE_QUAD_FILL = true
   constexpr AttackedFlags ATTACKED_FLAGS = {
     .ATTACKING_COLOR = OPPONENT_COLOR,
     .REMOVE_KING     = true,
