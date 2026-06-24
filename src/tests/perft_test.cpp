@@ -87,7 +87,7 @@ TEST_CASE("perft_divide returns one node for every legal root move at depth one"
   REQUIRE(divide.size() == 20);
 
   for (const auto& [move, nodes] : divide) {
-    CAPTURE(move);
+    CAPTURE(move); // NOLINT
     CHECK(nodes == 1);
   }
 }
