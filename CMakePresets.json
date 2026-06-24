@@ -50,9 +50,9 @@
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release",
                 "BUILD_TESTING": "OFF",
-                "KAIROS_ENABLE_LTO": "ON",
+                "KAIROS_ENABLE_LTO": "OFF",
                 "KAIROS_ENABLE_NATIVE_ARCH": "ON",
-                "KAIROS_ENABLE_THIN_LTO": "ON",
+                "KAIROS_ENABLE_THIN_LTO": "OFF",
                 "KAIROS_USE_LLD": "ON",
                 "KAIROS_DISABLE_EXCEPTIONS": "OFF",
                 "KAIROS_DISABLE_RTTI": "OFF"
