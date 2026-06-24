@@ -66,14 +66,17 @@ function(kairos_create_project_options)
         )
     endif()
 
-    if(KAIROS_USE_LLD AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-        find_program(KAIROS_LLD_EXE NAMES ld.lld)
+    if(KAIROS_USE_LLD AND CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+        find_program(KAIROS_LLD_EXE NAMES ld.lld-23 ld.lld lld)
+
         if(KAIROS_LLD_EXE)
+            message(STATUS "Kairos: using LLD linker: ${KAIROS_LLD_EXE}")
+
             target_link_options(kairos_project_options INTERFACE
                 $<$<CONFIG:Release>:-fuse-ld=lld>
             )
         else()
-            message(STATUS "Kairos: KAIROS_USE_LLD is ON, but ld.lld was not found; using the compiler default linker")
+            message(STATUS "Kairos: KAIROS_USE_LLD is ON, but ld.lld-23/ld.lld/lld was not found; using the compiler default linker")
         endif()
     endif()
 
