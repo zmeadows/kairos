@@ -14,23 +14,25 @@ FetchContent_MakeAvailable(doctest)
 include("${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake")
 
 add_executable(kairos_tests
-    attacks_base_test.cpp
     attack_utils_test.cpp
+    attacks_base_test.cpp
     bitboard_test.cpp
     board_test.cpp
     game_test.cpp
     main.cpp
     maybe_test.cpp
     move_test.cpp
+    movegen_test.cpp
     notation_test.cpp
+    perft_test.cpp
     pins_test.cpp
     positions_test.cpp
     prelude_test.cpp
     process_test.cpp
+    quad_test.cpp
     rays_test.cpp
     sliders_classic_test.cpp
     sliders_pext_test.cpp
-    quad_test.cpp
     zobrist_test.cpp
 )
 

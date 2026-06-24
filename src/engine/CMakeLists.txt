@@ -16,6 +16,7 @@ add_library(kairos_engine STATIC
     perft.h
     perft_extra.h
     pins.h
+    pins.cpp
     positions.h
     prelude.h
     process.h
